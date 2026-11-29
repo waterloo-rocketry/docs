@@ -27,10 +27,10 @@ Development Slack Workspace
 Development Google Calendar
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-* Calendar ID: ``uwaterloo.rocketry.dev@gmail.com``.
+* Owned by the ``admin@waterloorocketry.com`` account.
+* Calendar ID: ``c_a0ec0e76a890088581ccd7b50dcb7dfae1cdbaad1d9c79d50782ca7f5e05aeb6@group.calendar.google.com``.
+  Set it as ``MINERVA_GOOGLE_CALENDAR_ID`` (see :ref:`minerva-google-credentials`).
 * Request *“Make changes to events”* permission from the Software Lead.
-* When Minerva uses a service account (see :ref:`minerva-google-credentials`), it reads the calendar set in
-  ``MINERVA_GOOGLE_CALENDAR_ID`` instead. That calendar must be shared with the service account's email.
 
 Oracle Cloud Instance
 ^^^^^^^^^^^^^^^^^^^^^
