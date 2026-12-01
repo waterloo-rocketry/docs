@@ -88,7 +88,7 @@ breathe_projects_source = {
         "pic18f26k83/pic18f26k83_can.h",
         "pic18f26k83/pic18f26k83_can_timing_util.h",
         "pic18f26k83/pic18f26k83_timer.h",
-        "stm32h7/stm32h7_can.h"])
+        "stm32_common/stm32_can.h"])
 }
 
 breathe_show_include = False
