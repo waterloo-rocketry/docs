@@ -14,10 +14,10 @@ pic18f26k83_can_timing_util.h
 .. autodoxygenfile:: pic18f26k83_can_timing_util.h
    :project: rocketlib
 
-stm32h7_can.h
-=============
+stm32_can.h
+===========
 
-.. autodoxygenfile:: stm32h7_can.h
+.. autodoxygenfile:: stm32_can.h
    :project: rocketlib
 
 mcp2515.h
