@@ -12,6 +12,6 @@ DAQ Cable Connector
    * - Socket 2
      - Analog Input-
    * - Socket 3
-     - Uknown
+     - Unknown
    * - Socket 4
-     - Uknown
+     - Unknown

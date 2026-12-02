@@ -5,6 +5,7 @@ Data Acquisition System (DAQ)
    :maxdepth: 2
    :caption: Boards
 
+   cable-connector.rst
    power-board.rst
    patch-panel.rst
    thermocouple-board.rst
