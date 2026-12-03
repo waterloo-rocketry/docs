@@ -43,11 +43,32 @@ Minerva uses *plain-text* metadata stored in the **description** of a Google Cal
 
    *Line 1*   - meeting channel, e.g. ``#general``.  Append ``no-dm`` to suppress DMs to single-channel guests .
 
-   *Line 2*   - meeting URL, starting with ``http://`` or ``https://``.  If omitted, defaults to ``https://meet.waterloorocketry.com`` .
+   *Line 2*   - meeting URL, starting with ``http://`` or ``https://``.  If omitted, Minerva picks a link for you (see `Meeting Links`_).
 
    *Lines 3+* - free-form meeting description.
 
 4. (Optional) **Location** field - set a physical venue.
+
+Meeting Links
+^^^^^^^^^^^^^
+
+Each reminder includes one meeting link. Minerva uses the first link it finds:
+
+1. The URL on line 2 of the description.
+2. A video link added with Google Calendar's own *Add video conferencing* button (Google Meet, Zoom, and so on).
+3. A Google Meet link that Minerva created for the event earlier.
+
+If the event has no link, Minerva creates a Google Meet link and keeps it. Every reminder for that event
+then has the **same** link, even if you rename the event. Anyone with the link can join without asking to be
+let in. You do not see this link on the calendar event. It appears only in the Slack reminders.
+
+If Google Meet is not set up for Minerva, it sends a generated ``https://meet.waterloorocketry.com/...`` link
+instead. This link changes when the event is renamed.
+
+* To use your own link, add it on line 2 or with Calendar's conferencing button. Minerva uses it from the next
+  reminder on.
+* Cancelled events do not get a new link.
+* The **Location** field is never used as a meeting link.
 
 Editing & Cancelling
 ^^^^^^^^^^^^^^^^^^^^
@@ -70,6 +91,7 @@ Troubleshooting (Meetings)
 
 * **No reminder posted** → The event description metadata may be malformed; clear & rewrite.
 * **not_in_channel** error in **#minerva-log** → Invite @minerva to that channel.
+* **Reminder has no meeting link** → Minerva could not create a Meet link. Check **#minerva-log**, or add your own link to the event.
 
 Message Notifications (/notify)
 -------------------------------
