@@ -98,10 +98,7 @@ Flash the microSD Cards
 ^^^^^^^^^^^^^^^^^^^^^^^
 
 1. Open a terminal in the folder that contains the Raspberry Pi OS Lite image.
-2. Calculate the SHA256 hash of the image:
-
-   * Linux and Git Bash: ``sha256sum 2026-06-18-raspios-trixie-arm64-lite.img.xz``
-   * macOS: ``shasum -a 256 2026-06-18-raspios-trixie-arm64-lite.img.xz``
+2. Calculate the SHA256 hash of the image: ``sha256sum 2026-06-18-raspios-trixie-arm64-lite.img.xz``
 
    Example output:
 
