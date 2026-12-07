@@ -471,9 +471,11 @@ Find the message from step 15 in this table.
    * - ``SyntaxError``, ``NameError``, or ``IndentationError``, with ``File ".../config.py", line N``
      - ``config.py`` has a typing error on line N. For example, a missing bracket, quote, or comma.
      - Correct line N. Compare it with the examples on this page.
-   * - ``Error handling LabJack device: ... STREAM_SCAN_OVERLAP``
-     - The sampling rate is too high. The LabJack starts a new scan before it finishes reading all channels of the last scan.
-       More sensors make this error more likely.
+   * - ``Error handling LabJack device: LJM library error code 2942 STREAM_SCAN_OVERLAP``
+     - The sampling rate is too high. The LabJack started a new scan before it finished reading all channels of the last scan.
+       LabJack says that this error generally occurs when ``SCAN_RATE`` is more than the maximum sample rate divided by the number of channels.
+       Thus more sensors make this error more likely. Small input ranges (``0.1`` and ``0.01``) also lower the maximum sample rate.
+       See error 2942 in LabJack's `error list <https://github.com/labjack/ljm_constants/blob/master/LabJack/LJM/ljm_constants.json>`_.
      - Lower ``SCAN_RATE`` at the top of ``config.py``. For example, change ``SCAN_RATE = 1000`` to ``SCAN_RATE = 500``.
        Then restart the service (steps 14 and 15). If the error stays, lower ``SCAN_RATE`` again.
    * - ``Error handling LabJack device: LJM library error code ... LJME_...``
