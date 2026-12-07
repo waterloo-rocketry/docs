@@ -75,7 +75,7 @@ Tools Required
   * ☐ Access to the `EGSE Port Layout template sheet <https://docs.google.com/spreadsheets/d/1NUkzTGykBTY30KAmgvbSRYDP2Eel0eVXRuOBDazQT8o/edit?gid=0#gid=0>`_
 
 * ☐ 1 x Printer
-* ☐ The DAQ password. Get it from the EGSE or software lead.
+* ☐ The DAQ password. Ask the software or electrical leads for the password in the ``#software`` or ``#electrical`` Slack channel.
 
 Background: DAQ Ports and AIN Channels
 --------------------------------------
@@ -248,23 +248,32 @@ Each sensor is one ``Sensor(...)`` line in the ``setup()`` function of ``config.
 
 .. code-block:: python
 
-   Sensor("[NPT-201] N2 Fill", "AIN86", 10, Connection.SINGLE,
-          LinearCalibration(1/100*1450/0.016, -0.004*1450/0.016, "psi"))
-   #       │                    │        │   │                  │
-   #       │                    │        │   │                  └ Calibration: converts volts into units
-   #       │                    │        │   └ Connection: SINGLE or DIFFERENTIAL
-   #       │                    │        └ Input range in volts: 10, 1, 0.1, or 0.01
-   #       │                    └ Logical AIN channel, from the port map
-   #       └ Sensor name, shown in DAQms. Each name must be unique.
+   Sensor("NAME", "CHANNEL", RANGE, CONNECTION,
+          CALIBRATION)
 
-* **Name**: use the tag and description from the port layout sheet, for example ``"[NPT-201] N2 Fill"``.
+Replace each placeholder:
+
+* ``NAME``: the sensor name, shown in DAQms. Each name must be unique. Use the tag and description from the port layout sheet, for example ``"[NPT-201] N2 Fill"``.
   The software adds the unit after the name, for example ``[NPT-201] N2 Fill (psi)``. Do not type the unit in the name.
-* **Channel**: the logical AIN channel from the port map, with quotes.
-* **Input range**: the LabJack accepts only ``10``, ``1``, ``0.1``, or ``0.01``.
+* ``CHANNEL``: the logical AIN channel from the port map, with quotes.
+* ``RANGE``: the input range in volts. The LabJack accepts only ``10``, ``1``, ``0.1``, or ``0.01``.
   Use the smallest range that is larger than the highest voltage the sensor can output.
   For example, use ``10`` for 4-20 mA sensors (up to 2.0 V) and 0-5 V sensors, and ``0.1`` for a load cell with an output below 100 mV.
-* **Connection**: ``Connection.SINGLE`` or ``Connection.DIFFERENTIAL``, from the port type table.
-* **Calibration**: copy it from :doc:`sensor-calibrations`.
+* ``CONNECTION``: ``Connection.SINGLE`` or ``Connection.DIFFERENTIAL``, from the port type table.
+* ``CALIBRATION``: copy it from :doc:`sensor-calibrations`. It converts volts into units.
+
+For example, this line is an IFM PT5402 pressure transducer (4-20 mA, 0-1450 psi) on the AIN+ channel of B1 P2:
+
+.. code-block:: python
+
+   Sensor("[NPT-201] N2 Fill", "AIN86", 10, Connection.SINGLE,
+          LinearCalibration(1/100*1450/0.016, -0.004*1450/0.016, "psi"))
+
+* Name: ``"[NPT-201] N2 Fill"``. DAQms shows ``[NPT-201] N2 Fill (psi)``.
+* Channel: ``"AIN86"``, the AIN+ channel of B1 P2.
+* Input range: ``10``, because the sensor outputs up to 2.0 V.
+* Connection: ``Connection.SINGLE``, because B1 P2 is a 4-20 mA port.
+* Calibration: the IFM PT5402 row of :doc:`sensor-calibrations`.
 
 Do not change ``SCANS_PER_READ`` or ``SCAN_RATE`` at the top of the file.
 
@@ -317,7 +326,7 @@ Configure the Patch Panel Ports
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 4. Configure each port that you use for its sensor type. Use the **Excitation**, **Reading Mode**, and **Pin 3 Jumper**
-   columns of the **Sensor Types** table in the sheet. If you do not know how to configure a port, get help from the EGSE lead.
+   columns of the **Sensor Types** table in the sheet. If you do not know how to configure a port, ask the electrical leads for help in the ``#electrical`` Slack channel.
 5. Connect each sensor to the port in the sheet.
 
 Edit config.py
@@ -463,7 +472,7 @@ Find the message from step 15 in this table.
      - Correct line N. Compare it with the examples on this page.
    * - ``Error handling LabJack device: LJM library error code ... LJME_...``
      - The service cannot open the LabJack.
-     - Make sure that the LabJack is powered on and connected. Then get help from the EGSE lead.
+     - Make sure that the LabJack is powered on and connected. Then ask the electrical leads for help in the ``#electrical`` Slack channel.
    * - No error, but a sensor reads a constant or wrong value
      - Wrong channel, wrong port type, wrong calibration, or a wiring problem.
      - Compare the sheet, the port configuration, and ``config.py``. Check the cable.

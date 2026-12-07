@@ -62,7 +62,7 @@ Tools Required
   * ☐ An SSH client
   * ☐ A web browser
 
-* ☐ The DAQ password. Get it from the EGSE or software lead.
+* ☐ The DAQ password. Ask the software or electrical leads for the password in the ``#software`` or ``#electrical`` Slack channel.
 
 Assembly Steps
 --------------
@@ -101,7 +101,7 @@ Check Disk Space
       Filesystem      Size  Used Avail Use% Mounted on
       /dev/mmcblk0p2   58G   11G   45G  20% /
 
-   If less than 20 GB is free, stop and get help from the software lead. Do not delete files yourself.
+   If less than 20 GB is free, stop and ask the software leads for help in the ``#software`` Slack channel. Do not delete files yourself.
 
 Check the Services
 ^^^^^^^^^^^^^^^^^^
@@ -145,7 +145,7 @@ Check the Services
       omnibus-deploy-omnibus-source-ljm-1       Restarting (1) 4 seconds ago     ◄── crash looping
 
    * If ``omnibus-source-ljm`` is crash looping, do steps 8 to 16 of :doc:`sensor-configuration` to find and fix the error.
-   * If a different service is crash looping, stop and get help from the software lead.
+   * If a different service is crash looping, stop and ask the software leads for help in the ``#software`` Slack channel.
 
    The ``parsley-source-*`` services are for telemetry. This playbook does not cover them.
 
@@ -191,7 +191,7 @@ Check Data Logging
        -rw-r--r-- 1 root root 96714752 Jul 25 17:40 2026_07_25-09_02_44_AM.log
 
 12. Wait 10 seconds. Do step 11 again. The size (the number before the date) of the newest file must be larger.
-    If it does not increase, stop and get help from the software lead. Data is not being logged.
+    If it does not increase, stop and ask the software leads for help in the ``#software`` Slack channel. Data is not being logged.
 
 13. Type ``exit`` to close the SSH session.
 

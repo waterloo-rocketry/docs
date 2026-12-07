@@ -181,11 +181,11 @@ If you change the flowmeter range, replace ``2600`` with the new range in kg/h.
 Load Cells
 ----------
 
-All load cells use ``Connection.DIFFERENTIAL`` and a range of ``0.1``. A non-zero offset is a tare value that was measured
+A non-zero offset is a tare value that was measured
 for that load cell.
 
 .. list-table::
-   :widths: 22 18 30 10 8 6
+   :widths: 20 16 22 8 8 6 10 10
    :header-rows: 1
 
    * - Sensor
@@ -194,72 +194,96 @@ for that load cell.
      - Slope
      - Offset
      - Unit
+     - Connection
+     - Range
    * - Omega LC-103B, 200 lb
      - 3 mV/V at 12 V
      - ``LinearCalibration((200/2.205) / (3/1000*12), -1.9, "kg")``
      - 2519.53
      - -1.9
      - kg
+     - DIFFERENTIAL
+     - 0.1
    * - Omega LC-103B, 1000 kg
      - 3 mV/V at 12 V
      - ``LinearCalibration((1000) / (3/1000*12), 0, "kg")``
      - 27777.8
      - 0
      - kg
+     - DIFFERENTIAL
+     - 0.1
    * - WIKA F2802, 1000 N
      - 1.9985 mV/V at 10 V
      - ``LinearCalibration((1000/9.81) / ((1.9985/1000)*10), 0, "kg")``
      - 5100.67
      - 0
      - kg
+     - DIFFERENTIAL
+     - 0.1
    * - Anyload 101NSGS, 250 lb
      - 12 V excitation
      - ``LinearCalibration(1000, 0, "kg")``
      - 1000
      - 0
      - kg
+     - DIFFERENTIAL
+     - 0.1
    * - Amcells STS, 200 lb
      - 3 mV/V at 12 V
      - ``LinearCalibration((200/2.2) / ((3.0/1000)*12), 0, "kg")``
      - 2525.25
      - 0
      - kg
+     - DIFFERENTIAL
+     - 0.1
    * - Flintec ULB, 100 kg
      - 1.99982 mV/V at 12 V
      - ``LinearCalibration((100) / ((1.99982/1000)*12), 0, "kg")``
      - 4167.04
      - 0
      - kg
+     - DIFFERENTIAL
+     - 0.1
    * - Tower disk load cell (model unknown), about 200 kg
      - About 1 mV/V at 12 V
      - ``LinearCalibration((200) / (1/1000*12), 0, "kg")``
      - 16666.7
      - 0
      - kg
+     - DIFFERENTIAL
+     - 0.1
    * - Honeywell S-type, 1000 N
      - 2.002 mV/V at 10 V, with a 1.6 linearity factor found by test
      - ``LinearCalibration(1.6*(1000/9.81)/(2.002/1000*10), -0.7, "kg")``
      - 8146.8
      - -0.7
      - kg
+     - DIFFERENTIAL
+     - 0.1
    * - CAS BSA-5KLB, 5000 lbf
      - 3 mV/V at 12 V
      - ``LinearCalibration((5000/2.205) / (3/1000*12), -20, "kg")``
      - 62988.2
      - -20
      - kg
+     - DIFFERENTIAL
+     - 0.1
    * - Omega LC501, 2000 lbf
      - 3 mV/V at 12 V
      - ``LinearCalibration((2000/2.205) / (3/1000*12), -7.4, "kg")``
      - 25195.3
      - -7.4
      - kg
+     - DIFFERENTIAL
+     - 0.1
    * - Omega LCEC, 250 lb
      - 3 mV/V at 12 V
      - ``LinearCalibration((250 / 2.205) / (3/1000*12), 0, "kg")``
      - 3149.41
      - 0
      - kg
+     - DIFFERENTIAL
+     - 0.1
 
 .. note::
 

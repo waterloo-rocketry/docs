@@ -171,8 +171,8 @@ Boot the Raspberry Pi and Deploy the Software
 22. Make sure that the Raspberry Pi is online: ``ping -c 5 daq.local``.
     You must see replies, as in step 20.
 23. If step 22 fails, power-cycle the Raspberry Pi (**not EGSE**) and wait 3 to 5 minutes more.
-    If it still fails, stop and get help from the EGSE or software lead.
-24. Log in to the Raspberry Pi with SSH: ``ssh daq@daq.local``. Get the password from the EGSE or software lead.
+    If it still fails, stop and ask the software or electrical leads for help in the ``#software`` or ``#electrical`` Slack channel.
+24. Log in to the Raspberry Pi with SSH: ``ssh daq@daq.local``. Ask the software or electrical leads for the password in the ``#software`` or ``#electrical`` Slack channel.
 
     * If SSH asks ``Are you sure you want to continue connecting (yes/no/[fingerprint])?``, type ``yes``.
     * If SSH shows ``WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!``, the Raspberry Pi has a new key because you reimaged it.

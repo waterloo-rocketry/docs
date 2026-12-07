@@ -98,7 +98,7 @@ Addresses and Accounts
    * - Item
      - Value
    * - SSH login
-     - ``ssh daq@daq.local``. Get the password from the EGSE or software lead.
+     - ``ssh daq@daq.local``. Ask the software or electrical leads for the password in the ``#software`` or ``#electrical`` Slack channel.
    * - DAQms dashboard
      - http://daq.local:8080
    * - code-server (file editor in your browser)
