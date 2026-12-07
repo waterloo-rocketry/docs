@@ -10,3 +10,9 @@ Data Acquisition System (DAQ)
    patch-panel.rst
    thermocouple-board.rst
    sensors.rst
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Operations
+
+   operations/index.rst
