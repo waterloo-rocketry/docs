@@ -258,7 +258,7 @@ Each sensor is one ``Sensor(...)`` line in the ``setup()`` function of ``config.
    #       └ Sensor name, shown in DAQms. Each name must be unique.
 
 * **Name**: use the tag and description from the port layout sheet, for example ``"[NPT-201] N2 Fill"``.
-  DAQms adds the unit after the name, for example ``[NPT-201] N2 Fill (psi)``.
+  The software adds the unit after the name, for example ``[NPT-201] N2 Fill (psi)``. Do not type the unit in the name.
 * **Channel**: the logical AIN channel from the port map, with quotes.
 * **Input range**: the LabJack accepts only ``10``, ``1``, ``0.1``, or ``0.01``.
   Use the smallest range that is larger than the highest voltage the sensor can output.
@@ -309,9 +309,9 @@ Fill In the Port Layout Sheet
 
    .. code-block:: text
 
-      Board  Port  Tag+                       Logical AIN+  Tag-                         Logical AIN-  Sensor Type
-      1      2     [NPT-201] N2 Fill (psi)    86            [NPT-202] Pneumatics (psi)   94            IFM PT
-      4      1     [OPT-301] Ox Tank          70                                         78            Kulite PT
+      Board  Port  Tag+                 Logical AIN+  Tag-                   Logical AIN-  Sensor Type
+      1      2     [NPT-201] N2 Fill    86            [NPT-202] Pneumatics   94            IFM PT
+      4      1     [OPT-301] Ox Tank    70                                   78            Kulite PT
 
 Configure the Patch Panel Ports
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -342,7 +342,7 @@ Edit config.py
      then push the power button on the Raspberry Pi.
 
 8. In a web browser, go to http://daq.local:9443. This opens code-server, a text editor that runs on the Raspberry Pi.
-   It opens the ``omnibus-deploy`` folder.
+   code-server opens the ``omnibus-deploy`` folder.
 9. In the file explorer on the left, open ``config`` > ``config.py``.
 
    .. code-block:: text
@@ -389,7 +389,7 @@ The LabJack service reads ``config.py`` only when it starts. Restart it to use y
 15. Wait 10 seconds. Then show the service log: ``docker compose logs --since 1m omnibus-source-ljm``
 
     Make sure that the ``Sensors:`` list has each sensor on the correct channel,
-    and that the last line starts with ``Stream started``. Example output:
+    and that a line starts with ``Stream started``. Example output:
 
     .. code-block:: text
 
@@ -453,7 +453,7 @@ Find the message from step 15 in this table.
      - Two ``Sensor`` lines have the same name.
      - Give each sensor a unique name.
    * - ``ValueError: Invalid input range 0.2 for sensor ... Must be 10, 1, 0.1, or 0.01.``
-     - The input range is not a LabJack range. Old NI configurations used ``0.2`` and ``5``.
+     - The input range is not a LabJack range. Old NI configurations used ``0.2``, ``2``, and ``5``.
      - Use ``10``, ``1``, ``0.1``, or ``0.01``.
    * - ``ValueError: AIN94 does not have a valid negative channel.``
      - A ``Connection.DIFFERENTIAL`` sensor uses an AIN- channel, or a channel that is not in the port map.
@@ -461,7 +461,7 @@ Find the message from step 15 in this table.
    * - ``SyntaxError``, ``NameError``, or ``IndentationError``, with ``File ".../config.py", line N``
      - ``config.py`` has a typing error on line N. For example, a missing bracket, quote, or comma.
      - Correct line N. Compare it with the examples on this page.
-   * - ``Error handling LabJack device: LJME_...``
+   * - ``Error handling LabJack device: LJM library error code ... LJME_...``
      - The service cannot open the LabJack.
      - Make sure that the LabJack is powered on and connected. Then get help from the EGSE lead.
    * - No error, but a sensor reads a constant or wrong value

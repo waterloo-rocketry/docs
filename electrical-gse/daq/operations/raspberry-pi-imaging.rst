@@ -22,7 +22,7 @@ Before you start, make sure that the system is in this state:
 
 * EGSE is powered on with wall power.
 * The WaterlooRocketry network is up and healthy.
-* The DAQ Raspberry Pi is tested.
+* The DAQ Raspberry Pi hardware is known to work.
 * The ``UniversityOfWaterloo`` Wi-Fi network, or a different Wi-Fi network with internet access, is available.
 * You have a GitHub account in the ``waterloo-rocketry`` GitHub organization.
 * The ``daq-raspi-deploy`` folder of the ``universe`` repository has the correct configuration for the test or launch.
@@ -34,7 +34,7 @@ The procedure has three stages:
    digraph imaging_stages {
        rankdir=LR;
        node [shape=rectangle];
-       "Flash two microSD cards\n(steps 1-15)" -> "Boot SD 1 and run Ansible\n(steps 16-31)" -> "Back up SD 1 to SD 2\n(steps 32-45)";
+       "Flash two microSD cards\n(steps 1-15)" -> "Boot SD 1 and run Ansible\n(steps 16-31)" -> "Back up SD 1 to SD 2\n(steps 32-47)";
    }
 
 Prerequisite Knowledge
@@ -110,11 +110,11 @@ Flash the microSD Cards
       acff736ca7945e3b305f07cda4abdb870910e12634991da69783611756e381b3  2026-06-18-raspios-trixie-arm64-lite.img.xz
 
 3. Make sure that the hash is the same as the hash in `Tools Required`_. If it is different, download the image again.
-4. Go to the deployment folder of the ``universe`` repository and update it:
+4. Go to the ``areas/infra/daq-raspi-deploy`` folder in your clone of ``universe``, and update it:
 
    .. code-block:: bash
 
-      cd universe/areas/infra/daq-raspi-deploy
+      cd <path-to-universe>/areas/infra/daq-raspi-deploy
       git checkout main && git pull
 
 5. Install Ansible and the other dependencies: ``uv sync --locked``

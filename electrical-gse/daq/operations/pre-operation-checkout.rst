@@ -127,7 +127,8 @@ Check the Services
       omnibus-deploy-omnibus-server-1           Up 3 hours
       code-server                               Up 3 hours
 
-7. Make sure that each of these services shows ``Up`` for 1 minute or more:
+7. Make sure that each of these services shows ``Up`` for 1 minute or more.
+   In the output, each name has ``omnibus-deploy-`` before it and ``-1`` after it.
 
    * ☐ ``omnibus-server``
    * ☐ ``omnibus-source-ljm``
@@ -143,7 +144,7 @@ Check the Services
 
       omnibus-deploy-omnibus-source-ljm-1       Restarting (1) 4 seconds ago     ◄── crash looping
 
-   * If ``omnibus-source-ljm`` is crash looping, do steps 14 to 16 of :doc:`sensor-configuration` to find and fix the error.
+   * If ``omnibus-source-ljm`` is crash looping, do steps 8 to 16 of :doc:`sensor-configuration` to find and fix the error.
    * If a different service is crash looping, stop and get help from the software lead.
 
    The ``parsley-source-*`` services are for telemetry. This playbook does not cover them.
@@ -156,7 +157,7 @@ Check the Running Sensor Configuration
 
    .. code-block:: bash
 
-      docker compose logs omnibus-source-ljm | grep -A 30 "Sensors:" | tail -n 30
+      docker compose logs omnibus-source-ljm | grep -A 40 "Sensors:" | tail -n 40
 
    Example output:
 
