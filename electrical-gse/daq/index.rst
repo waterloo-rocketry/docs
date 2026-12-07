@@ -16,9 +16,3 @@ Data Acquisition System (DAQ)
    :caption: Operations
 
    operations/index.rst
-
-.. toctree::
-   :maxdepth: 2
-   :caption: Appendices
-
-   sensor-calibrations.rst
