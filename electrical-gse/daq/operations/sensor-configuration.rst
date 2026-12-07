@@ -260,7 +260,7 @@ Replace each placeholder:
   Use the smallest range that is larger than the highest voltage the sensor can output.
   For example, use ``10`` for 4-20 mA sensors (up to 2.0 V) and 0-5 V sensors, and ``0.1`` for a load cell with an output below 100 mV.
 * ``CONNECTION``: ``Connection.SINGLE`` or ``Connection.DIFFERENTIAL``, from the port type table.
-* ``CALIBRATION``: copy it from :doc:`sensor-calibrations`. It converts volts into units.
+* ``CALIBRATION``: copy it from :doc:`../sensor-calibrations`. It converts volts into units.
 
 For example, this line is an IFM PT5402 pressure transducer (4-20 mA, 0-1450 psi) on the AIN+ channel of B1 P2:
 
@@ -273,7 +273,7 @@ For example, this line is an IFM PT5402 pressure transducer (4-20 mA, 0-1450 psi
 * Channel: ``"AIN86"``, the AIN+ channel of B1 P2.
 * Input range: ``10``, because the sensor outputs up to 2.0 V.
 * Connection: ``Connection.SINGLE``, because B1 P2 is a 4-20 mA port.
-* Calibration: the IFM PT5402 row of :doc:`sensor-calibrations`.
+* Calibration: the IFM PT5402 row of :doc:`../sensor-calibrations`.
 
 Do not change ``SCANS_PER_READ`` or ``SCAN_RATE`` at the top of the file. Change ``SCAN_RATE`` only to fix a
 ``STREAM_SCAN_OVERLAP`` error (see `Troubleshooting`_).
@@ -368,7 +368,7 @@ Edit config.py
 
     * A port with one sensor has one line on the AIN+ channel.
     * A port with two 4-20 mA sensors has two lines: one on AIN+ and one on AIN-.
-    * Copy the calibration for each sensor from :doc:`sensor-calibrations`.
+    * Copy the calibration for each sensor from :doc:`../sensor-calibrations`.
     * Put a ``#`` at the start of each line for a sensor that the test does not use, or delete the line.
     * Add a comment with the board and port above each sensor, for example ``# B1 P2``.
 

@@ -82,7 +82,7 @@ There are three procedures. Most tests need only the second and third.
 Reference Pages
 ---------------
 
-* :doc:`sensor-calibrations` lists the slope, offset, and unit of all known sensors.
+* :doc:`../sensor-calibrations` lists the slope, offset, and unit of all known sensors.
 * `Appendix A: DAQ Towerside Software Configuration <https://docs.google.com/document/d/1-1sYyBhg22DjUSoIiEgljnt-mIqE6cLNasndFPfm0uM/edit?tab=t.knphgu7a080p>`_
   is the sign-off form for the Raspberry Pi imaging procedure.
 * `EGSE Port Layout template sheet <https://docs.google.com/spreadsheets/d/1NUkzTGykBTY30KAmgvbSRYDP2Eel0eVXRuOBDazQT8o/edit?gid=0#gid=0>`_
@@ -117,4 +117,3 @@ Procedures
    raspberry-pi-imaging.rst
    sensor-configuration.rst
    pre-operation-checkout.rst
-   sensor-calibrations.rst

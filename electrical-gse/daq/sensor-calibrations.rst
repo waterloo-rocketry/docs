@@ -1,9 +1,9 @@
-Appendix B: Sensor Calibrations
-===============================
+Appendix A: DAQ Sensor Calibrations
+===================================
 
 This appendix is the official list of calibrations for all known DAQ sensors.
 Before this page, the calibrations were only in the example configuration files of Omnibus.
-Copy the **Calibration** column into the ``Sensor(...)`` line in ``config.py`` (see :doc:`sensor-configuration`).
+Copy the **Calibration** column into the ``Sensor(...)`` line in ``config.py`` (see :doc:`operations/sensor-configuration`).
 
 .. contents:: Table of Contents
    :depth: 2
