@@ -275,7 +275,8 @@ For example, this line is an IFM PT5402 pressure transducer (4-20 mA, 0-1450 psi
 * Connection: ``Connection.SINGLE``, because B1 P2 is a 4-20 mA port.
 * Calibration: the IFM PT5402 row of :doc:`sensor-calibrations`.
 
-Do not change ``SCANS_PER_READ`` or ``SCAN_RATE`` at the top of the file.
+Do not change ``SCANS_PER_READ`` or ``SCAN_RATE`` at the top of the file. Change ``SCAN_RATE`` only to fix a
+``STREAM_SCAN_OVERLAP`` error (see `Troubleshooting`_).
 
 Here is a complete example. It uses B1 P2 for two 4-20 mA PTs and B4 P1 for a differential Kulite PT:
 
@@ -470,6 +471,11 @@ Find the message from step 15 in this table.
    * - ``SyntaxError``, ``NameError``, or ``IndentationError``, with ``File ".../config.py", line N``
      - ``config.py`` has a typing error on line N. For example, a missing bracket, quote, or comma.
      - Correct line N. Compare it with the examples on this page.
+   * - ``Error handling LabJack device: ... STREAM_SCAN_OVERLAP``
+     - The sampling rate is too high. The LabJack starts a new scan before it finishes reading all channels of the last scan.
+       More sensors make this error more likely.
+     - Lower ``SCAN_RATE`` at the top of ``config.py``. For example, change ``SCAN_RATE = 1000`` to ``SCAN_RATE = 500``.
+       Then restart the service (steps 14 and 15). If the error stays, lower ``SCAN_RATE`` again.
    * - ``Error handling LabJack device: LJM library error code ... LJME_...``
      - The service cannot open the LabJack.
      - Make sure that the LabJack is powered on and connected. Then ask the electrical leads for help in the ``#electrical`` Slack channel.
