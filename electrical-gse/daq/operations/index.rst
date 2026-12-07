@@ -4,15 +4,6 @@ DAQ Test Playbook
 This playbook tells you how to prepare the EGSE Data Acquisition System (DAQ) for a test,
 such as a cold flow, a static fire, or a launch. It also tells you how to find and fix common problems.
 
-.. toctree::
-   :maxdepth: 1
-   :hidden:
-
-   raspberry-pi-imaging.rst
-   sensor-configuration.rst
-   pre-operation-checkout.rst
-   sensor-calibrations.rst
-
 .. contents:: Table of Contents
    :depth: 2
    :local:
@@ -116,3 +107,14 @@ Addresses and Accounts
      - ``192.168.0.100``
    * - WaterlooRocketry network router
      - ``192.168.0.1``
+
+Procedures
+----------
+
+.. toctree::
+   :maxdepth: 1
+
+   raspberry-pi-imaging.rst
+   sensor-configuration.rst
+   pre-operation-checkout.rst
+   sensor-calibrations.rst
