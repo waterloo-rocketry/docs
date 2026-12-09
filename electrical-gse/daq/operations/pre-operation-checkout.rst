@@ -207,23 +207,3 @@ Check the Readings
 
        A 4-20 mA sensor that reads exactly its calibration offset, such as ``-362.5 psi`` for an IFM PT5402,
        sees 0 mA. Thus the sensor is disconnected, the port is not configured, or the channel in ``config.py`` is wrong.
-
-Operator Sign-Off
------------------
-
-.. list-table::
-   :widths: 30 25 25 20
-   :header-rows: 1
-
-   * -
-     - Name
-     - Signature
-     - Date and Time
-   * - Procedure completed by
-     -
-     -
-     -
-   * -
-     -
-     -
-     -

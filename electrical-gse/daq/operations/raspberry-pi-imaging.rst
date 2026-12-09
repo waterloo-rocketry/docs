@@ -334,23 +334,3 @@ Back Up the microSD Card
 
    Do not reuse a microSD card image from a past operation. The image format can change.
    ``daq-raspi-deploy`` is the source of truth for all operating system configuration.
-
-Operator Sign-Off
------------------
-
-.. list-table::
-   :widths: 30 25 25 20
-   :header-rows: 1
-
-   * -
-     - Name
-     - Signature
-     - Date and Time
-   * - Procedure completed by
-     -
-     -
-     -
-   * -
-     -
-     -
-     -
