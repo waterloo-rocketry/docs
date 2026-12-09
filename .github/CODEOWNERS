@@ -3,9 +3,9 @@
 
 # Onboarding and Tutorials
 /onboarding-tutorials/electrical-onboarding/ @JasonBrave @AshTheEngiqueer
-/onboarding-tutorials/software-onboarding/ @Darth-Raazi @zangjiucheng
+/onboarding-tutorials/software-onboarding/ @waterloo-rocketry/software
 /onboarding-tutorials/firmware-how-to/ @JasonBrave @AshTheEngiqueer @celery6
-/onboarding-tutorials/software-how-to/ @Darth-Raazi @zangjiucheng
+/onboarding-tutorials/software-how-to/ @waterloo-rocketry/software
 
  # Electrical
 /avionics/ @JasonBrave @AshTheEngiqueer
@@ -13,7 +13,7 @@
 /electrical-tools/ @JasonBrave @AshTheEngiqueer
 
 # Software
-/software/ @Darth-Raazi @zangjiucheng
+/software/ @waterloo-rocketry/software
 
 # Controls
 /controls/ @Redstone-ray @celery6
