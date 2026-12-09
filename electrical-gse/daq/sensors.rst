@@ -1,6 +1,14 @@
 Sensors
 =======
 
+For the calibration of each sensor in ``config.py``, see :doc:`sensor-calibrations`.
+
+.. toctree::
+   :maxdepth: 1
+   :hidden:
+
+   sensor-calibrations.rst
+
 
 S-type Load Cells
 -----------------
