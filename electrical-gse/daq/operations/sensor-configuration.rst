@@ -8,7 +8,7 @@ Sensor Configuration Procedure
 Scope of Procedure
 ------------------
 
-This procedure sets up the DAQ for the sensors of one test. You do it at every test.
+This procedure sets up the DAQ for the sensors of one test. Do it for every test, **before test day**.
 In this procedure, you:
 
 1. Fill in the EGSE port layout sheet for the test.
@@ -353,6 +353,9 @@ Edit config.py
 
 8. In a web browser, go to http://daq.local:9443. This opens code-server, a text editor that runs on the Raspberry Pi.
    code-server opens the ``omnibus-deploy`` folder.
+
+   If the browser shows a warning about the TLS certificate, dismiss it. For example, click **Advanced**,
+   then **Proceed to daq.local**. Dismiss the warning only for ``daq.local``.
 9. In the file explorer on the left, open ``config`` > ``config.py``.
 
    .. code-block:: text
@@ -443,9 +446,26 @@ The LabJack service reads ``config.py`` only when it starts. Restart it to use y
 Record the Configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-20. Make sure that the sheet and ``config.py`` agree: the same sensors, on the same channels.
-21. Print the port layout sheet. Write your initials on it.
-22. Put the printed sheet in a water-resistant sleeve. Attach it to the **front** of the EGSE panel.
+20. **Make sure that the sheet and** ``config.py`` **agree: the same sensors, on the same channels.**
+21. Print the port layout sheet. **Write your initials on it.**
+22. Put the printed sheet in a water-resistant sleeve. **Attach it to the front of the EGSE panel.**
+
+Save the Configuration for Later Use
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Do this step if the next test can use the same sensors. You then do not need to write ``config.py`` again.
+
+23. In your laptop's terminal, log in to the Raspberry Pi (``ssh daq@daq.local``) and go to the configuration folder:
+    ``cd ~/omnibus-deploy/config``. Copy ``config.py`` to a new file with the name of the test:
+
+    .. code-block:: bash
+
+       cp config.py config-cold-flow-1.py
+
+    Then type ``exit`` to close the SSH session.
+
+To use a saved configuration, log in again, go to the same folder, and copy the saved file over ``config.py``:
+``cp config-cold-flow-1.py config.py``. Then do steps 14 and 15 to restart the LabJack service and check the log.
 
 Troubleshooting
 ---------------
@@ -478,6 +498,9 @@ Find the message from step 15 in this table.
        See error 2942 in LabJack's `error list <https://github.com/labjack/ljm_constants/blob/master/LabJack/LJM/ljm_constants.json>`_.
      - Lower ``SCAN_RATE`` at the top of ``config.py``. For example, change ``SCAN_RATE = 1000`` to ``SCAN_RATE = 500``.
        Then restart the service (steps 14 and 15). If the error stays, lower ``SCAN_RATE`` again.
+   * - A LabJack device error that says ``Stream already started``
+     - The LabJack is still running a stream from an earlier start of the service.
+     - Unplug the LabJack, then plug it in again. Then restart the service (steps 14 and 15).
    * - ``Error handling LabJack device: LJM library error code ... LJME_...``
      - The service cannot open the LabJack.
      - Make sure that the LabJack is powered on and connected. Then ask the electrical leads for help in the ``#electrical`` Slack channel.

@@ -57,7 +57,7 @@ There are three procedures. Most tests need only the second and third.
        rankdir=LR;
        node [shape=rectangle];
        Imaging [label="1. Raspberry Pi Imaging\n(only to fix a problem\nor to reimage the Pi)", style=dashed];
-       Config [label="2. Sensor Configuration\n(every test)"];
+       Config [label="2. Sensor Configuration\n(every test, before test day)"];
        Checkout [label="3. Pre-Operation Checkout\n(every test, before operations)"];
        Imaging -> Config -> Checkout;
    }
@@ -73,7 +73,7 @@ There are three procedures. Most tests need only the second and third.
      - Only when the Raspberry Pi has a problem that a reboot does not fix, or when the team decides to reimage it.
      - A team member who knows Linux, SSH, Docker, and Ansible basics.
    * - :doc:`sensor-configuration`
-     - At every test, after the test's sensor list is known.
+     - Before test day, for every test, after the test's sensor list is known.
      - Any engineering team member who can type commands in a terminal and edit a text file.
    * - :doc:`pre-operation-checkout`
      - At every test, after sensor configuration and before operations start.
