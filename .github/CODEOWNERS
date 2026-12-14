@@ -10,6 +10,7 @@
  # Electrical
 /avionics/ @JasonBrave @AshTheEngiqueer
 /electrical-gse/ @JasonBrave @Pdada1
+/electrical-gse/daq/operations/ @JasonBrave @Pdada1 @waterloo-rocketry/software
 /electrical-tools/ @JasonBrave @AshTheEngiqueer
 
 # Software
