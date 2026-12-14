@@ -303,6 +303,11 @@ Here is a complete example. It uses B1 P2 for two 4-20 mA PTs and B4 P1 for a di
 Assembly Steps
 --------------
 
+.. tip::
+
+   In these steps, you can ignore TLS certificate warnings. For example, if your browser shows a warning,
+   click **Advanced**, then **Proceed to daq.local**.
+
 Fill In the Port Layout Sheet
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -353,9 +358,6 @@ Edit config.py
 
 8. In a web browser, go to http://daq.local:9443. This opens code-server, a text editor that runs on the Raspberry Pi.
    code-server opens the ``omnibus-deploy`` folder.
-
-   If the browser shows a warning about the TLS certificate, dismiss it. For example, click **Advanced**,
-   then **Proceed to daq.local**. Dismiss the warning only for ``daq.local``.
 9. In the file explorer on the left, open ``config`` > ``config.py``.
 
    .. code-block:: text
