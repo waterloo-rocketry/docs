@@ -453,19 +453,18 @@ Record the Configuration
 Save the Configuration for Later Use
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Do this step if the next test can use the same sensors. You then do not need to write ``config.py`` again.
+Save the configuration off the Raspberry Pi. Then the team can find it again for later tests.
 
-23. In your laptop's terminal, log in to the Raspberry Pi (``ssh daq@daq.local``) and go to the configuration folder:
-    ``cd ~/omnibus-deploy/config``. Copy ``config.py`` to a new file with the name of the test:
+23. In your laptop's terminal, copy ``config.py`` from the Raspberry Pi to your laptop.
+    Type the DAQ password when it asks:
 
     .. code-block:: bash
 
-       cp config.py config-cold-flow-1.py
+       scp daq@daq.local:omnibus-deploy/config/config.py .
 
-    Then type ``exit`` to close the SSH session.
+    This puts ``config.py`` in the current folder of your terminal.
 
-To use a saved configuration, log in again, go to the same folder, and copy the saved file over ``config.py``:
-``cp config-cold-flow-1.py config.py``. Then do steps 14 and 15 to restart the LabJack service and check the log.
+24. In the ``#tests`` Slack channel, post a link to the Google Sheet of the port layout, and attach the copy of ``config.py``.
 
 Troubleshooting
 ---------------
