@@ -351,11 +351,11 @@ Edit config.py
    * Make sure that the Raspberry Pi has status LEDs on. If no LEDs are on, make sure that its USB-C power cable is connected,
      then push the power button on the Raspberry Pi.
 
-8. In a web browser, go to http://daq.local:9443. This opens code-server, a text editor that runs on the Raspberry Pi.
+8. In a web browser, go to ``https://daq.local:9443``. The address must start with ``https://``. This opens code-server, a text editor that runs on the Raspberry Pi.
    code-server opens the ``omnibus-deploy`` folder.
 
-   If the browser shows a warning about the TLS certificate, dismiss it. For example, click **Advanced**,
-   then **Proceed to daq.local**. Dismiss the warning only for ``daq.local``.
+   The browser shows a warning about the TLS certificate. Ignore the warning. For example, click **Advanced**,
+   then **Proceed to daq.local**. Ignore the warning only for ``daq.local``.
 9. In the file explorer on the left, open ``config`` > ``config.py``.
 
    .. code-block:: text

@@ -102,7 +102,7 @@ Addresses and Accounts
    * - DAQms dashboard
      - http://daq.local:8080
    * - code-server (file editor in your browser)
-     - http://daq.local:9443
+     - ``https://daq.local:9443``. Ignore the browser's TLS certificate warning.
    * - DAQ computer wired IP address
      - ``192.168.0.100``
    * - WaterlooRocketry network router
