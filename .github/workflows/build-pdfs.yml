@@ -1,0 +1,35 @@
+name: Build PDFs
+
+# The PDFs to build are listed in latex_documents in conf.py.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compile Sphinx PDFs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          submodules: 'true'
+      - name: Install Sphinx, Graphviz, and LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt install -y python3-sphinx-rtd-theme graphviz python3-breathe python3-sphinxcontrib-mermaid \
+            latexmk texlive-xetex texlive-latex-extra texlive-fonts-recommended texlive-plain-generic fonts-dejavu
+      - name: Build PDFs with sphinx
+        run: make latexpdf SPHINXOPTS="-W"
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdfs
+          path: ./_build/latex/*.pdf
+          if-no-files-found: error

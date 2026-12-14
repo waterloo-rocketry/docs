@@ -4,6 +4,13 @@ DAQ Test Playbook
 This playbook tells you how to prepare the EGSE Data Acquisition System (DAQ) for a test,
 such as a cold flow, a static fire, or a launch. It also tells you how to find and fix common problems.
 
+.. note::
+
+   PDF copies of this playbook are also available, for printing. To get one, open the latest
+   `Build PDFs run on main <https://github.com/waterloo-rocketry/docs/actions/workflows/build-pdfs.yml?query=branch%3Amain>`_,
+   then download the ``pdfs`` artifact at the bottom of the run page.
+   GitHub keeps artifacts for 90 days, and you must be signed in to GitHub to download them.
+
 .. contents:: Table of Contents
    :depth: 2
    :local:

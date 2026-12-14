@@ -51,8 +51,23 @@ html_css_files = [
 ]
 
 # Latex Configuration
+# Each entry is one PDF, built by the "PDF builds" GitHub workflow.
+# To add a PDF, add a line: (start document, PDF file name, title, author, "manual").
+# The PDF contains the start document and every document in its toctree.
+latex_documents = [
+    ('electrical-gse/daq/operations/index', 'daq-test-playbook.tex',
+     'DAQ Test Playbook', 'Waterloo Rocketry', 'manual'),
+]
+
+# XeLaTeX with DejaVu fonts, because the docs use symbols such as ☐ and box-drawing characters.
+latex_engine = 'xelatex'
 latex_elements = {
-  'extraclassoptions': 'openany,oneside'
+  'extraclassoptions': 'openany,oneside',
+  'fontpkg': r'''
+\setmainfont{DejaVu Sans}
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}
+'''
 }
 
 extensions = [
