@@ -1,8 +1,8 @@
 name: Build PDFs
 
 # The PDFs to build are listed in latex_documents in conf.py.
-# Each PDF has its own upload step below. Sphinx also makes a PDF for each
-# Graphviz chart in _build/latex. Those are not uploaded.
+# The build job compiles them and lists the PDFs. The upload job then uploads each PDF as its own artifact.
+# Sphinx also makes a PDF for each Graphviz chart in _build/latex. Those are not uploaded.
 on:
   pull_request:
   push:
@@ -17,6 +17,8 @@ jobs:
   build:
     name: Compile Sphinx PDFs
     runs-on: ubuntu-latest
+    outputs:
+      pdfs: ${{ steps.list.outputs.pdfs }}
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -29,10 +31,40 @@ jobs:
             latexmk texlive-xetex texlive-latex-extra texlive-fonts-recommended texlive-plain-generic fonts-dejavu
       - name: Build PDFs with sphinx
         run: make latexpdf SPHINXOPTS="-W"
+      - name: List the PDFs from latex_documents
+        id: list
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'EOF'
+          import json
+          namespace = {}
+          exec(open("conf.py").read(), namespace)
+          print("pdfs=" + json.dumps([doc[1].removesuffix(".tex") + ".pdf" for doc in namespace["latex_documents"]]))
+          EOF
+      # Hands the compiled PDFs to the upload job. Not for download.
+      - name: Upload compiled PDFs to the upload job
+        uses: actions/upload-artifact@v4
+        with:
+          name: compiled-pdfs
+          path: ./_build/latex/*.pdf
+          retention-days: 1
+          if-no-files-found: error
+
+  upload:
+    name: Upload ${{ matrix.pdf }}
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        pdf: ${{ fromJSON(needs.build.outputs.pdfs) }}
+    steps:
+      - name: Download compiled PDFs
+        uses: actions/download-artifact@v4
+        with:
+          name: compiled-pdfs
       # With archive: false, the artifact is the PDF itself, named after the file.
-      - name: Upload daq-test-playbook.pdf
+      - name: Upload ${{ matrix.pdf }}
         uses: actions/upload-artifact@v7
         with:
-          path: ./_build/latex/daq-test-playbook.pdf
+          path: ./${{ matrix.pdf }}
           archive: false
           if-no-files-found: error
