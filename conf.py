@@ -60,14 +60,20 @@ latex_documents = [
      'DAQ Test Playbook', 'Waterloo Rocketry', 'manual'),
 ]
 
-# XeLaTeX with DejaVu fonts, because the docs use symbols such as ☐ and box-drawing characters.
+# XeLaTeX. The body text uses Latin Modern Sans, the default LaTeX sans-serif font.
+# Code uses DejaVu Sans Mono, because it has the box-drawing characters that the docs use in code blocks.
+# The newunicodechar line prints the checkbox character ☐ as the LaTeX square.
 latex_engine = 'xelatex'
 latex_elements = {
   'extraclassoptions': 'openany,oneside',
   'fontpkg': r'''
-\setmainfont{DejaVu Sans}
-\setsansfont{DejaVu Sans}
+\setmainfont{Latin Modern Sans}
+\setsansfont{Latin Modern Sans}
 \setmonofont{DejaVu Sans Mono}
+''',
+  'preamble': r'''
+\usepackage{newunicodechar}
+\newunicodechar{☐}{\ensuremath{\square}}
 '''
 }
 
