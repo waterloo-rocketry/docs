@@ -2,7 +2,8 @@ name: Build PDFs
 
 # The PDFs to build are listed in latex_documents in conf.py.
 # The build job compiles them and lists the PDFs. The upload job then uploads each PDF as its own artifact.
-# Sphinx also makes a PDF for each Graphviz chart in _build/latex. Those are not uploaded.
+# On pushes to main, the release job also puts the PDFs in a GitHub release, but only when the PDFs changed.
+# Sphinx also makes a PDF for each Graphviz chart in _build/latex. Those are not uploaded or released.
 on:
   pull_request:
   push:
@@ -19,16 +20,21 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       pdfs: ${{ steps.list.outputs.pdfs }}
+      content-hash: ${{ steps.hash.outputs.content-hash }}
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           submodules: 'true'
       - name: Install Sphinx, Graphviz, and LaTeX
-        run: |
-          sudo apt-get update
-          sudo apt install -y python3-sphinx-rtd-theme graphviz python3-breathe python3-sphinxcontrib-mermaid \
-            latexmk texlive-xetex texlive-latex-extra texlive-fonts-recommended texlive-plain-generic fonts-dejavu fonts-lmodern
+        uses: awalsh128/cache-apt-pkgs-action@v2.0.4
+        with:
+          packages: >-
+            python3-sphinx-rtd-theme graphviz python3-breathe python3-sphinxcontrib-mermaid
+            latexmk texlive-xetex texlive-latex-extra texlive-fonts-recommended texlive-plain-generic
+            fonts-dejavu fonts-lmodern
+          execute_install_scripts: true
+          version: "1.0"
       - name: Build PDFs with sphinx
         run: make latexpdf SPHINXOPTS="-W"
       - name: List the PDFs from latex_documents
@@ -40,12 +46,24 @@ jobs:
           exec(open("conf.py").read(), namespace)
           print("pdfs=" + json.dumps([doc[1].removesuffix(".tex") + ".pdf" for doc in namespace["latex_documents"]]))
           EOF
-      # Hands the compiled PDFs to the upload job. Not for download.
-      - name: Upload compiled PDFs to the upload job
-        uses: actions/upload-artifact@v4
+      # Identifies the PDF content. The \date line changes every day, so it is left out.
+      - name: Hash the LaTeX sources of the PDFs
+        id: hash
+        run: |
+          hash=$(cat _build/latex/*.tex | grep -v '^\\date{' | sha256sum | cut -c1-12)
+          echo "content-hash=$hash" >> "$GITHUB_OUTPUT"
+      - name: Collect the PDFs
+        env:
+          PDFS: ${{ steps.list.outputs.pdfs }}
+        run: |
+          mkdir collected
+          for pdf in $(jq -r '.[]' <<< "$PDFS"); do cp "_build/latex/$pdf" collected/; done
+      # Hands the compiled PDFs to the next jobs. Not for download.
+      - name: Upload compiled PDFs to the next jobs
+        uses: actions/upload-artifact@v7
         with:
           name: compiled-pdfs
-          path: ./_build/latex/*.pdf
+          path: ./collected/
           retention-days: 1
           if-no-files-found: error
 
@@ -58,7 +76,7 @@ jobs:
         pdf: ${{ fromJSON(needs.build.outputs.pdfs) }}
     steps:
       - name: Download compiled PDFs
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: compiled-pdfs
       # With archive: false, the artifact is the PDF itself, named after the file.
@@ -68,3 +86,36 @@ jobs:
           path: ./${{ matrix.pdf }}
           archive: false
           if-no-files-found: error
+
+  release:
+    name: Release the PDFs
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: release-pdfs
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Download compiled PDFs
+        uses: actions/download-artifact@v8
+        with:
+          name: compiled-pdfs
+          path: pdfs
+      # The tag name holds the content hash. A release for the same PDF content already has the tag.
+      - name: Create a release if the PDFs changed
+        env:
+          CONTENT_HASH: ${{ needs.build.outputs.content-hash }}
+        run: |
+          tag="pdfs-$CONTENT_HASH"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "Release $tag already exists. The PDFs did not change."
+            exit 0
+          fi
+          gh release create "$tag" pdfs/*.pdf \
+            --target "$GITHUB_SHA" \
+            --title "PDFs $(date -u +%Y-%m-%d) ($CONTENT_HASH)" \
+            --notes "PDF copies of the docs, built from commit $GITHUB_SHA."

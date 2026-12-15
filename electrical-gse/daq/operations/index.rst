@@ -6,10 +6,9 @@ such as a cold flow, a static fire, or a launch. It also tells you how to find a
 
 .. note::
 
-   PDF copies of this playbook are also available, for printing. To get one, open the latest
-   `Build PDFs run on main <https://github.com/waterloo-rocketry/docs/actions/workflows/build-pdfs.yml?query=branch%3Amain>`_,
-   then download ``daq-test-playbook.pdf`` from the artifacts at the bottom of the run page.
-   GitHub keeps artifacts for 90 days, and you must be signed in to GitHub to download them.
+   PDF copies of this playbook are also available, for printing. Download ``daq-test-playbook.pdf`` from the
+   `latest release <https://github.com/waterloo-rocketry/docs/releases/latest>`_.
+   A new release is made each time the PDF changes.
 
 .. contents:: Table of Contents
    :depth: 2

@@ -74,6 +74,8 @@ latex_elements = {
   'preamble': r'''
 \usepackage{newunicodechar}
 \newunicodechar{☐}{\ensuremath{\square}}
+% Code blocks are one size smaller than the Sphinx default (\small).
+\fvset{fontsize=\footnotesize}
 '''
 }
 
