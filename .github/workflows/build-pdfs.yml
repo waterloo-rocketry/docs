@@ -1,6 +1,8 @@
 name: Build PDFs
 
 # The PDFs to build are listed in latex_documents in conf.py.
+# Each PDF has its own upload step below. Sphinx also makes a PDF for each
+# Graphviz chart in _build/latex. Those are not uploaded.
 on:
   pull_request:
   push:
@@ -27,9 +29,10 @@ jobs:
             latexmk texlive-xetex texlive-latex-extra texlive-fonts-recommended texlive-plain-generic fonts-dejavu
       - name: Build PDFs with sphinx
         run: make latexpdf SPHINXOPTS="-W"
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
+      # With archive: false, the artifact is the PDF itself, named after the file.
+      - name: Upload daq-test-playbook.pdf
+        uses: actions/upload-artifact@v7
         with:
-          name: pdfs
-          path: ./_build/latex/*.pdf
+          path: ./_build/latex/daq-test-playbook.pdf
+          archive: false
           if-no-files-found: error
