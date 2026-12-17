@@ -114,4 +114,4 @@ jobs:
           gh release create "$tag" pdfs/*.pdf \
             --target "$GITHUB_SHA" \
             --title "PDFs $(date -u +%Y-%m-%d) ($CONTENT_HASH)" \
-            --notes "PDF copies of the docs, built from commit $GITHUB_SHA."
+            --notes "PDF copies of the pages listed in latex_documents in conf.py, built from commit $GITHUB_SHA."
