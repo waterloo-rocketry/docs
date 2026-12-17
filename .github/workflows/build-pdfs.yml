@@ -1,9 +1,9 @@
 name: Build PDFs
 
 # The PDFs to build are listed in latex_documents in conf.py.
-# The build job compiles them and lists the PDFs. The upload job then uploads each PDF as its own artifact.
-# On pushes to main, the release job also puts the PDFs in a GitHub release, but only when the PDFs changed.
-# Sphinx also makes a PDF for each Graphviz chart in _build/latex. Those are not uploaded or released.
+# Every run compiles them, so a broken PDF build fails the pull request.
+# On pushes to main, the release job puts the PDFs in a GitHub release, but only when the PDFs changed.
+# Sphinx also makes a PDF for each Graphviz chart in _build/latex. Those are not released.
 on:
   pull_request:
   push:
@@ -19,7 +19,6 @@ jobs:
     name: Compile Sphinx PDFs
     runs-on: ubuntu-latest
     outputs:
-      pdfs: ${{ steps.list.outputs.pdfs }}
       content-hash: ${{ steps.hash.outputs.content-hash }}
     steps:
       - name: Checkout Repository
@@ -54,33 +53,14 @@ jobs:
         run: |
           mkdir collected
           for pdf in $(jq -r '.[]' <<< "$PDFS"); do cp "_build/latex/$pdf" collected/; done
-      # Hands the compiled PDFs to the next jobs. Not for download.
-      - name: Upload compiled PDFs to the next jobs
+      # Hands the compiled PDFs to the release job. Not for download.
+      - name: Upload compiled PDFs to the release job
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v7
         with:
           name: compiled-pdfs
           path: ./collected/
           retention-days: 1
-          if-no-files-found: error
-
-  upload:
-    name: Upload ${{ matrix.pdf }}
-    needs: build
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        pdf: ${{ fromJSON(needs.build.outputs.pdfs) }}
-    steps:
-      - name: Download compiled PDFs
-        uses: actions/download-artifact@v8
-        with:
-          name: compiled-pdfs
-      # With archive: false, the artifact is the PDF itself, named after the file.
-      - name: Upload ${{ matrix.pdf }}
-        uses: actions/upload-artifact@v7
-        with:
-          path: ./${{ matrix.pdf }}
-          archive: false
           if-no-files-found: error
 
   release:
