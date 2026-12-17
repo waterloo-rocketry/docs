@@ -2,7 +2,7 @@ name: Build PDFs
 
 # The PDFs to build are listed in latex_documents in conf.py.
 # Every run compiles them, so a broken PDF build fails the pull request.
-# On pushes to main, the release job puts the PDFs in a GitHub release, but only when the PDFs changed.
+# On pushes to main, the release job puts the PDFs in a GitHub release. Each push makes one release.
 # Sphinx also makes a PDF for each Graphviz chart in _build/latex. Those are not released.
 on:
   pull_request:
@@ -18,8 +18,6 @@ jobs:
   build:
     name: Compile Sphinx PDFs
     runs-on: ubuntu-latest
-    outputs:
-      content-hash: ${{ steps.hash.outputs.content-hash }}
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
@@ -41,12 +39,6 @@ jobs:
           exec(open("conf.py").read(), namespace)
           print("pdfs=" + json.dumps([doc[1].removesuffix(".tex") + ".pdf" for doc in namespace["latex_documents"]]))
           EOF
-      # Identifies the PDF content. The \date line changes every day, so it is left out.
-      - name: Hash the LaTeX sources of the PDFs
-        id: hash
-        run: |
-          hash=$(cat _build/latex/*.tex | grep -v '^\\date{' | sha256sum | cut -c1-12)
-          echo "content-hash=$hash" >> "$GITHUB_OUTPUT"
       - name: Collect the PDFs
         env:
           PDFS: ${{ steps.list.outputs.pdfs }}
@@ -81,17 +73,15 @@ jobs:
         with:
           name: compiled-pdfs
           path: pdfs
-      # The tag name holds the content hash. A release for the same PDF content already has the tag.
-      - name: Create a release if the PDFs changed
-        env:
-          CONTENT_HASH: ${{ needs.build.outputs.content-hash }}
+      # The tag holds the short commit hash. A re-run of the same commit finds the release and stops.
+      - name: Create a release
         run: |
-          tag="pdfs-$CONTENT_HASH"
+          tag="pdfs-${GITHUB_SHA::7}"
           if gh release view "$tag" > /dev/null 2>&1; then
-            echo "Release $tag already exists. The PDFs did not change."
+            echo "Release $tag already exists."
             exit 0
           fi
           gh release create "$tag" pdfs/*.pdf \
             --target "$GITHUB_SHA" \
-            --title "PDFs $(date -u +%Y-%m-%d) ($CONTENT_HASH)" \
+            --title "PDFs $(date -u +%Y-%m-%d) (${GITHUB_SHA::7})" \
             --notes "PDF copies of the pages listed in latex_documents in conf.py, built from commit $GITHUB_SHA."

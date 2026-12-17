@@ -53,7 +53,7 @@ html_css_files = [
 # Latex Configuration
 # Each entry is one PDF, built by the "PDF builds" GitHub workflow.
 # To add a PDF, add a line: (start document, TeX file name, title, author, "manual").
-# The workflow attaches each PDF to a GitHub release when the PDF changes.
+# The workflow attaches each PDF to a GitHub release on every push to main.
 # The PDF contains the start document and every document in its toctree.
 latex_documents = [
     ('electrical-gse/daq/operations/index', 'daq-test-playbook.tex',
