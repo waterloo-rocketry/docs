@@ -1,7 +1,7 @@
 name: Build PDFs
 
 # The PDFs to build are listed in latex_documents in conf.py.
-# Every run compiles them, so a broken PDF build fails the pull request.
+# Every run compiles them, so a broken PDF build fails the pull request, and uploads them as one zip artifact.
 # On pushes to main, the release job puts the PDFs in a GitHub release. Each push makes one release.
 # Sphinx also makes a PDF for each Graphviz chart in _build/latex. Those are not released.
 on:
@@ -45,14 +45,13 @@ jobs:
         run: |
           mkdir collected
           for pdf in $(jq -r '.[]' <<< "$PDFS"); do cp "_build/latex/$pdf" collected/; done
-      # Hands the compiled PDFs to the release job. Not for download.
-      - name: Upload compiled PDFs to the release job
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      # The release job uses this artifact. On pull requests, download it to inspect the PDFs.
+      - name: Upload compiled PDFs
         uses: actions/upload-artifact@v7
         with:
           name: compiled-pdfs
           path: ./collected/
-          retention-days: 1
+          retention-days: 7
           if-no-files-found: error
 
   release:
