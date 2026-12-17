@@ -15,6 +15,8 @@ It checks that:
 * No Omnibus service is crashing.
 * The running sensor configuration matches the port layout sheet.
 * Every sensor reads.
+* The jumpers on the patch panel boards match the AIN configuration in ``config.py``.
+* The AIN configuration in ``config.py`` matches the configured hardware.
 * Data is logged to disk.
 
 This procedure follows the :doc:`sensor-configuration` procedure.
@@ -31,7 +33,7 @@ Before you start, make sure that the system is in this state:
    digraph checkout_flow {
        rankdir=LR;
        node [shape=rectangle];
-       "Network\n(ping)" -> "Disk space\n(df)" -> "Services\n(docker ps)" -> "Sensor list\n(logs)" -> "Logging\n(data folder)" -> "Readings\n(DAQms)";
+       "Network\n(ping)" -> "Disk space\n(df)" -> "Services\n(docker ps)" -> "Sensor list\n(logs)" -> "Logging\n(data folder)" -> "Readings\n(DAQms)" -> "Jumpers and AIN\nconfig (panel)";
    }
 
 Prerequisite Knowledge
@@ -207,3 +209,24 @@ Check the Readings
 
        A 4-20 mA sensor that reads exactly its calibration offset, such as ``-362.5 psi`` for an IFM PT5402,
        sees 0 mA. Thus the sensor is disconnected, the port is not configured, or the channel in ``config.py`` is wrong.
+
+Check the Patch Panel Hardware
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Look at the patch panel boards on EGSE. Use the printed port layout sheet and the ``Sensors:`` list from step 9.
+The **Sensor Types** table in the sheet shows the jumper position (**Pin 3 Jumper**) for each sensor type.
+
+17. For each port that you use, make sure that the jumpers on its patch panel board match the AIN configuration in ``config.py``.
+    The port type decides the jumpers (see "Port Types" in :doc:`sensor-configuration`):
+
+    * A two 4-20 mA port must have the 4-20 mA jumper position, and its sensors must use the AIN+ and AIN- channels with ``Connection.SINGLE``.
+    * A differential port must have the differential jumper position, and its sensor must use the AIN+ channel with ``Connection.DIFFERENTIAL``.
+    * A single-ended port must have the single-ended jumper position, and its sensor must use the AIN+ channel with ``Connection.SINGLE``.
+
+18. For each sensor in the ``Sensors:`` list, make sure that the AIN channel in ``config.py`` matches the hardware.
+    The board and port that the sensor cable is connected to must give that AIN channel
+    (see the DAQ port to LabJack channel map in :doc:`sensor-configuration`),
+    and the sensor type on the port must be the sensor type that ``config.py`` expects.
+
+If a jumper or an AIN channel does not match, stop. Fix the jumper or the cable, or do the
+:doc:`sensor-configuration` procedure again. Then do the steps of this procedure again.

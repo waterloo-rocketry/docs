@@ -8,7 +8,7 @@ Sensor Configuration Procedure
 Scope of Procedure
 ------------------
 
-This procedure sets up the DAQ for the sensors of one test. You do it at every test.
+This procedure sets up the DAQ for the sensors of one test. Do it for every test, **before test day**.
 In this procedure, you:
 
 1. Fill in the EGSE port layout sheet for the test.
@@ -303,6 +303,11 @@ Here is a complete example. It uses B1 P2 for two 4-20 mA PTs and B4 P1 for a di
 Assembly Steps
 --------------
 
+.. tip::
+
+   In these steps, you can ignore TLS certificate warnings. For example, if your browser shows a warning,
+   click **Advanced**, then **Proceed to daq.local**.
+
 Fill In the Port Layout Sheet
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -443,9 +448,25 @@ The LabJack service reads ``config.py`` only when it starts. Restart it to use y
 Record the Configuration
 ^^^^^^^^^^^^^^^^^^^^^^^^
 
-20. Make sure that the sheet and ``config.py`` agree: the same sensors, on the same channels.
-21. Print the port layout sheet. Write your initials on it.
-22. Put the printed sheet in a water-resistant sleeve. Attach it to the **front** of the EGSE panel.
+20. **Make sure that the sheet and** ``config.py`` **agree: the same sensors, on the same channels.**
+21. Print the port layout sheet. **Write your initials on it.**
+22. Put the printed sheet in a water-resistant sleeve. **Attach it to the front of the EGSE panel.**
+
+Save the Configuration for Later Use
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Save the configuration off the Raspberry Pi. Then the team can find it again for later tests.
+
+23. In your laptop's terminal, copy ``config.py`` from the Raspberry Pi to your laptop.
+    Type the DAQ password when it asks:
+
+    .. code-block:: bash
+
+       scp daq@daq.local:omnibus-deploy/config/config.py .
+
+    This puts ``config.py`` in the current folder of your terminal.
+
+24. In the ``#tests`` Slack channel, post a link to the Google Sheet of the port layout, and attach the copy of ``config.py``.
 
 Troubleshooting
 ---------------
@@ -478,6 +499,9 @@ Find the message from step 15 in this table.
        See error 2942 in LabJack's `error list <https://github.com/labjack/ljm_constants/blob/master/LabJack/LJM/ljm_constants.json>`_.
      - Lower ``SCAN_RATE`` at the top of ``config.py``. For example, change ``SCAN_RATE = 1000`` to ``SCAN_RATE = 500``.
        Then restart the service (steps 14 and 15). If the error stays, lower ``SCAN_RATE`` again.
+   * - A LabJack device error that says ``Stream already started``
+     - The LabJack is still running a stream from an earlier start of the service.
+     - Unplug the LabJack, then plug it in again. Then restart the service (steps 14 and 15).
    * - ``Error handling LabJack device: LJM library error code ... LJME_...``
      - The service cannot open the LabJack.
      - Make sure that the LabJack is powered on and connected. Then ask the electrical leads for help in the ``#electrical`` Slack channel.
