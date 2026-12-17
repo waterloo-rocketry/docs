@@ -27,7 +27,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt install -y --no-install-recommends python3-sphinx-rtd-theme graphviz python3-breathe python3-sphinxcontrib-mermaid doxygen \
-            latexmk texlive-xetex texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-plain-generic fonts-dejavu fonts-lmodern
+            latexmk texlive-luatex texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-plain-generic fonts-dejavu fonts-lmodern
       - name: Build PDFs with sphinx
         run: make latexpdf SPHINXOPTS="-W"
       - name: List the PDFs from latex_documents

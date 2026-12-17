@@ -61,10 +61,10 @@ latex_documents = [
      'DAQ Test Playbook', 'Waterloo Rocketry', 'manual'),
 ]
 
-# XeLaTeX. The body text uses Latin Modern Sans, the default LaTeX sans-serif font.
+# LuaLaTeX. The body text uses Latin Modern Sans, the default LaTeX sans-serif font.
 # Code uses DejaVu Sans Mono, because it has the box-drawing characters that the docs use in code blocks.
 # The newunicodechar line prints the checkbox character ☐ as the LaTeX square.
-latex_engine = 'xelatex'
+latex_engine = 'lualatex'
 latex_elements = {
   'extraclassoptions': 'openany,oneside',
   'fontpkg': r'''
