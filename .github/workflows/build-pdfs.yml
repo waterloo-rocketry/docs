@@ -1,0 +1,86 @@
+name: Build PDFs
+
+# The PDFs to build are listed in latex_documents in conf.py.
+# Every run compiles them, so a broken PDF build fails the pull request, and uploads them as one zip artifact.
+# On pushes to main, the release job puts the PDFs in a GitHub release. Each push makes one release.
+# Sphinx also makes a PDF for each Graphviz chart in _build/latex. Those are not released.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compile Sphinx PDFs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+        with:
+          submodules: 'true'
+      - name: Install Sphinx, Graphviz, and LaTeX
+        run: |
+          sudo apt-get update
+          sudo apt install -y --no-install-recommends python3-sphinx-rtd-theme graphviz python3-breathe python3-sphinxcontrib-mermaid doxygen \
+            latexmk texlive-luatex texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-plain-generic fonts-dejavu fonts-lmodern
+      - name: Build PDFs with sphinx
+        run: make latexpdf SPHINXOPTS="-W"
+      - name: List the PDFs from latex_documents
+        id: list
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'EOF'
+          import json
+          namespace = {}
+          exec(open("conf.py").read(), namespace)
+          print("pdfs=" + json.dumps([doc[1].removesuffix(".tex") + ".pdf" for doc in namespace["latex_documents"]]))
+          EOF
+      - name: Collect the PDFs
+        env:
+          PDFS: ${{ steps.list.outputs.pdfs }}
+        run: |
+          mkdir collected
+          for pdf in $(jq -r '.[]' <<< "$PDFS"); do cp "_build/latex/$pdf" collected/; done
+      # The release job uses this artifact. On pull requests, download it to inspect the PDFs.
+      - name: Upload compiled PDFs
+        uses: actions/upload-artifact@v7
+        with:
+          name: compiled-pdfs
+          path: ./collected/
+          retention-days: 7
+          if-no-files-found: error
+
+  release:
+    name: Release the PDFs
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: release-pdfs
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Download compiled PDFs
+        uses: actions/download-artifact@v8
+        with:
+          name: compiled-pdfs
+          path: pdfs
+      # The tag holds the short commit hash. A re-run of the same commit finds the release and stops.
+      - name: Create a release
+        run: |
+          tag="pdfs-${GITHUB_SHA::7}"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "Release $tag already exists."
+            exit 0
+          fi
+          gh release create "$tag" pdfs/*.pdf \
+            --target "$GITHUB_SHA" \
+            --title "PDFs $(date -u +%Y-%m-%d) (${GITHUB_SHA::7})" \
+            --notes "PDF copies of the pages listed in latex_documents in conf.py, built from commit $GITHUB_SHA."
