@@ -52,7 +52,8 @@ html_css_files = [
 
 # Latex Configuration
 # Each entry is one PDF, built by the "PDF builds" GitHub workflow.
-# To add a PDF, add a line: (start document, TeX file name, title, author, "manual").
+# To add a PDF, add a line: (start document, TeX file name, title, author, theme).
+# The theme is "manual" (a report with chapters and a cover page) or "howto" (a short article).
 # The workflow attaches each PDF to a GitHub release on every push to main.
 # The PDF contains the start document and every document in its toctree.
 latex_documents = [
