@@ -51,8 +51,34 @@ html_css_files = [
 ]
 
 # Latex Configuration
+# Each entry is one PDF, built by the "PDF builds" GitHub workflow.
+# To add a PDF, add a line: (start document, TeX file name, title, author, theme).
+# The theme is "manual" (a report with chapters and a cover page) or "howto" (a short article).
+# The workflow attaches each PDF to a GitHub release on every push to main.
+# The PDF contains the start document and every document in its toctree.
+latex_documents = [
+    ('electrical-gse/daq/operations/index', 'daq-test-playbook.tex',
+     'DAQ Test Playbook', 'Waterloo Rocketry', 'manual'),
+]
+
+# LuaLaTeX. The body text uses Latin Modern Sans, the default LaTeX sans-serif font.
+# Code uses DejaVu Sans Mono, because it has the box-drawing characters that the docs use in code blocks.
+# The newunicodechar line prints the checkbox character ☐ as the LaTeX square.
+latex_engine = 'lualatex'
 latex_elements = {
-  'extraclassoptions': 'openany,oneside'
+  'extraclassoptions': 'openany,oneside',
+  'fontpkg': r'''
+\setmainfont{Latin Modern Sans}
+\setsansfont{Latin Modern Sans}
+\setmonofont{DejaVu Sans Mono}
+''',
+  'preamble': r'''
+\usepackage{newunicodechar}
+\newunicodechar{☐}{\ensuremath{\square}}
+% Code blocks and inline code are one size smaller than the Sphinx default (\small for blocks).
+\fvset{fontsize=\footnotesize}
+\protected\def\sphinxcode#1{{\footnotesize\texttt{#1}}}
+'''
 }
 
 extensions = [
