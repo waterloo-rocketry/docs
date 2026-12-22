@@ -1,0 +1,369 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parsers module &mdash; Waterloo Rocketry Documentation  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=ea3174ff" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Publisher module" href="publisher.html" />
+    <link rel="prev" title="Dashboard module" href="dashboard.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Waterloo Rocketry Documentation
+              <img src="../../../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Standards &amp; Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../standards-tutorials/git-tutorial/index.html">Git Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../standards-tutorials/electrical/index.html">Electrical Standards &amp; Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../standards-tutorials/firmware/index.html">Firmware Standards &amp; Tutorials</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Avionics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/integration/index.html">Avionics Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/rocketcan/index.html">RocketCAN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/camera-logger-board/index.html">Camera &amp; Logger Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/gps-board/index.html">GPS Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/live-telemetry/index.html">Live Telemetry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/remote-arming/index.html">Remote Arming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/injector-sensor-hub/index.html">Injector Sensor Hub</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/rocket-power-board/index.html">Rocket Power Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/srad-altimeter/index.html">SRAD Altimeter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/usb-debug/index.html">USB Debug</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Electrical GSE and Mission Control</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../electrical-gse/rlcs-v3/index.html">Remote Launch Control System (RLCS) V3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../electrical-gse/rlcs-v4/index.html">Remote Launch Control System (RLCS) V4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../electrical-gse/daq/index.html">Data Acquisition System (DAQ)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../electrical-gse/auto-antenna-tower/index.html">Automated Antenna Tower</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Firmware Libraries</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../firmware-library/rocketlib/index.html">rocketlib</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Controls</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../controls/canards-firmware/index.html">Canards Firmware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../controls/canards-electrical/index.html">Canards Electrical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../controls/canards-mechanical/index.html">Canards Mechanical</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Software</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../minerva/index.html">Minerva Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Omnibus</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../development.html">Omnibus Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html">Omnibus - Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sources.html">Sources</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../sinks.html">Sinks</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../dashboard.html">Dashboard</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../dashboard.html#key-features">Key Features</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../dashboard.html#developer-documentation">Developer Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../globallog.html">GlobalLog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gpsd.html">GPSD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interamap.html">Interamap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../printer.html">Printer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../txtconsole.html">TxtConsole</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../parsley/index.html">Parsley</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Recovery</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../recovery/brb/index.html">BigRedBee GPS Tracker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../recovery/st-pats/index.html">ST PATS</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Infrastructure</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../infrastructure/equipments.html">Equipments</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Templates</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../templates/template-board/index.html">TEMPLATE board</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Waterloo Rocketry Documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Omnibus</a></li>
+          <li class="breadcrumb-item"><a href="../sinks.html">Sinks</a></li>
+          <li class="breadcrumb-item"><a href="../dashboard.html">Dashboard</a></li>
+      <li class="breadcrumb-item active">Parsers module</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/waterloo-rocketry/docs/blob/main/software/omnibus/dashboardInfo/parses.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="parsers-module">
+<h1>Parsers module<a class="headerlink" href="#parsers-module" title="Link to this heading"></a></h1>
+<p>This module defines the message parsing framework. It provides a
+<code class="xref py py-class docutils literal notranslate"><span class="pre">Register</span></code> decorator for associating parsing functions to message
+channel prefixes, a <code class="xref py py-func docutils literal notranslate"><span class="pre">parse()</span></code> function to dispatch messages to
+appropriate parsers, and several built-in parsers.</p>
+<section id="classes">
+<span id="module-parsers"></span><h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
+<section id="register">
+<h3>Register<a class="headerlink" href="#register" title="Link to this heading"></a></h3>
+<p>Decorator to register parser functions under specific message channel prefixes.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="parsers.Register">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">parsers.</span></span><span class="sig-name descname"><span class="pre">Register</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg_channels</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#parsers.Register" title="Link to this definition"></a></dt>
+<dd><p><strong>Class Attributes</strong></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="parsers.Register.func_map">
+<span class="sig-name descname"><span class="pre">func_map</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span></span><a class="headerlink" href="#parsers.Register.func_map" title="Link to this definition"></a></dt>
+<dd><p>Maps message channel prefixes to lists of registered parser functions.</p>
+</dd></dl>
+
+<p><strong>Constructor</strong></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="parsers.Register.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg_channels</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#parsers.Register.__init__" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">Initialize</span> <span class="pre">the</span> <span class="pre">decorator</span> <span class="pre">with</span> <span class="pre">one</span> <span class="pre">or</span> <span class="pre">more</span> <span class="pre">channel</span> <span class="pre">prefixes.</span></span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>msg_channels</strong> – A string or list of strings representing channel prefixes.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<p><strong>Call</strong></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="parsers.Register.__call__">
+<span class="sig-name descname"><span class="pre">__call__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#parsers.Register.__call__" title="Link to this definition"></a></dt>
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">Register</span> <span class="pre">the</span> <span class="pre">decorated</span> <span class="pre">function</span> <span class="pre">under</span> <span class="pre">the</span> <span class="pre">configured</span> <span class="pre">channel</span> <span class="pre">prefixes.</span></span></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>func</strong> – The parser function to register.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The original function.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<section id="parse">
+<h3>parse<a class="headerlink" href="#parse" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="parsers.parse">
+<span class="sig-prename descclassname"><span class="pre">parsers.</span></span><span class="sig-name descname"><span class="pre">parse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg_channel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">msg_payload</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#parsers.parse" title="Link to this definition"></a></dt>
+<dd><p>Dispatch the incoming message to all parser functions whose registered
+channel prefix matches the start of <code class="docutils literal notranslate"><span class="pre">msg_channel</span></code>. Each parser yields
+tuples of <code class="docutils literal notranslate"><span class="pre">(stream_name,</span> <span class="pre">timestamp,</span> <span class="pre">parsed_message)</span></code>, which are forwarded
+to the global <code class="docutils literal notranslate"><span class="pre">publisher</span></code> instance.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>msg_channel</strong> – The channel name of the incoming message.</p></li>
+<li><p><strong>msg_payload</strong> – The payload data for the message.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="daq-parser">
+<h3>daq_parser<a class="headerlink" href="#daq-parser" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="parsers.daq_parser">
+<span class="sig-prename descclassname"><span class="pre">parsers.</span></span><span class="sig-name descname"><span class="pre">daq_parser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">msg_data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#parsers.daq_parser" title="Link to this definition"></a></dt>
+<dd><p>Parser for “DAQ” messages. Computes the average of each sensor’s data list
+and yields <code class="docutils literal notranslate"><span class="pre">(sensor,</span> <span class="pre">timestamp,</span> <span class="pre">average_value)</span></code> tuples.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>msg_data</strong> – Dict with keys <code class="docutils literal notranslate"><span class="pre">&quot;timestamp&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;data&quot;</span></code> mapping sensor names to lists of values.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="can-parser">
+<h3>can_parser<a class="headerlink" href="#can-parser" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="parsers.can_parser">
+<span class="sig-prename descclassname"><span class="pre">parsers.</span></span><span class="sig-name descname"><span class="pre">can_parser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#parsers.can_parser" title="Link to this definition"></a></dt>
+<dd><p>Parser for CAN bus messages. Splits messages based on their type-specific
+fields, handles timestamp rollovers, and emits one stream per data field
+plus optional error/reset streams.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>payload</strong> – Dict representing a CAN message with keys
+<code class="docutils literal notranslate"><span class="pre">&quot;board_type_id&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;board_inst_id&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;msg_type&quot;</span></code>, and <code class="docutils literal notranslate"><span class="pre">&quot;data&quot;</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>List of <code class="docutils literal notranslate"><span class="pre">(stream_name,</span> <span class="pre">timestamp,</span> <span class="pre">value)</span></code> tuples.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="rlcs-parser">
+<h3>rlcs_parser<a class="headerlink" href="#rlcs-parser" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="parsers.rlcs_parser">
+<span class="sig-prename descclassname"><span class="pre">parsers.</span></span><span class="sig-name descname"><span class="pre">rlcs_parser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#parsers.rlcs_parser" title="Link to this definition"></a></dt>
+<dd><p>Parser for RLCS messages. Emits one stream per key in the payload.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>payload</strong> – Dict of RLCS data fields.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="parsley-health">
+<h3>parsley_health<a class="headerlink" href="#parsley-health" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="parsers.parsley_health">
+<span class="sig-prename descclassname"><span class="pre">parsers.</span></span><span class="sig-name descname"><span class="pre">parsley_health</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#parsers.parsley_health" title="Link to this definition"></a></dt>
+<dd><p>Health check parser for the Parsley subsystem. Yields a single stream with
+the healthy status.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>payload</strong> – Dict with keys <code class="docutils literal notranslate"><span class="pre">&quot;id&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;healthy&quot;</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="state-est-parser">
+<h3>state_est_parser<a class="headerlink" href="#state-est-parser" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="parsers.state_est_parser">
+<span class="sig-prename descclassname"><span class="pre">parsers.</span></span><span class="sig-name descname"><span class="pre">state_est_parser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">payload</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#parsers.state_est_parser" title="Link to this definition"></a></dt>
+<dd><p>Parser for StateEstimation messages. Emits orientation and position streams.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>payload</strong> – Dict with keys <code class="docutils literal notranslate"><span class="pre">&quot;timestamp&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;data&quot;</span></code> containing <code class="docutils literal notranslate"><span class="pre">orientation</span></code> and <code class="docutils literal notranslate"><span class="pre">position</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="all-parser">
+<h3>all_parser<a class="headerlink" href="#all-parser" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="parsers.all_parser">
+<span class="sig-prename descclassname"><span class="pre">parsers.</span></span><span class="sig-name descname"><span class="pre">all_parser</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#parsers.all_parser" title="Link to this definition"></a></dt>
+<dd><p>Catch-all parser that emits a single “ALL” stream for any message.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>_</strong> – Unused payload.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+<section id="module-level-variables">
+<h2>Module-level Variables<a class="headerlink" href="#module-level-variables" title="Link to this heading"></a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="parsers.splits">
+<span class="sig-prename descclassname"><span class="pre">parsers.</span></span><span class="sig-name descname"><span class="pre">splits</span></span><a class="headerlink" href="#parsers.splits" title="Link to this definition"></a></dt>
+<dd><p>Dict mapping message types to the field used to split data into separate streams.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="parsers.last_timestamp">
+<span class="sig-prename descclassname"><span class="pre">parsers.</span></span><span class="sig-name descname"><span class="pre">last_timestamp</span></span><a class="headerlink" href="#parsers.last_timestamp" title="Link to this definition"></a></dt>
+<dd><p>Dict tracking the last timestamp seen for each board-and-message key to detect rollovers.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="parsers.offset_timestamp">
+<span class="sig-prename descclassname"><span class="pre">parsers.</span></span><span class="sig-name descname"><span class="pre">offset_timestamp</span></span><a class="headerlink" href="#parsers.offset_timestamp" title="Link to this definition"></a></dt>
+<dd><p>Dict tracking cumulative offsets to correct for timestamp rollovers.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="dashboard.html" class="btn btn-neutral float-left" title="Dashboard module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="publisher.html" class="btn btn-neutral float-right" title="Publisher module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

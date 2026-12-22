@@ -1,0 +1,203 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git Common Commands &mdash; Waterloo Rocketry Documentation  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ea3174ff" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Git Best Practices" href="git-best-practices.html" />
+    <link rel="prev" title="Git Basics" href="git-basics.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Waterloo Rocketry Documentation
+              <img src="../../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Standards &amp; Tutorials</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Git Tutorial</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="git-basics.html">Git Basics</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Git Common Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="git-best-practices.html">Git Best Practices</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../electrical/index.html">Electrical Standards &amp; Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../firmware/index.html">Firmware Standards &amp; Tutorials</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Avionics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/integration/index.html">Avionics Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/rocketcan/index.html">RocketCAN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/camera-logger-board/index.html">Camera &amp; Logger Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/gps-board/index.html">GPS Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/live-telemetry/index.html">Live Telemetry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/remote-arming/index.html">Remote Arming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/injector-sensor-hub/index.html">Injector Sensor Hub</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/rocket-power-board/index.html">Rocket Power Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/srad-altimeter/index.html">SRAD Altimeter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/usb-debug/index.html">USB Debug</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Electrical GSE and Mission Control</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/rlcs-v3/index.html">Remote Launch Control System (RLCS) V3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/rlcs-v4/index.html">Remote Launch Control System (RLCS) V4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/daq/index.html">Data Acquisition System (DAQ)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/auto-antenna-tower/index.html">Automated Antenna Tower</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Firmware Libraries</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../firmware-library/rocketlib/index.html">rocketlib</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Controls</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../controls/canards-firmware/index.html">Canards Firmware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../controls/canards-electrical/index.html">Canards Electrical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../controls/canards-mechanical/index.html">Canards Mechanical</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Software</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../software/minerva/index.html">Minerva Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../software/omnibus/index.html">Omnibus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../software/parsley/index.html">Parsley</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Recovery</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../recovery/brb/index.html">BigRedBee GPS Tracker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recovery/st-pats/index.html">ST PATS</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Infrastructure</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../infrastructure/equipments.html">Equipments</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Templates</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../templates/template-board/index.html">TEMPLATE board</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Waterloo Rocketry Documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Git Tutorial</a></li>
+      <li class="breadcrumb-item active">Git Common Commands</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/waterloo-rocketry/docs/blob/main/standards-tutorials/git-tutorial/git-command.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="git-common-commands">
+<h1>Git Common Commands<a class="headerlink" href="#git-common-commands" title="Link to this heading"></a></h1>
+<p>This section will cover common <cite>git</cite> commands that you will use frequently.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">init</span></code>: Initializes a new Git repository. You should run this command in the root directory of your project.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">clone</span> <span class="pre">&lt;repository-url&gt;</span></code>: Clones a remote repository to your local machine. You should run this command in the directory where you want to store the repository.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">status</span></code>: Shows the status of your working directory and staging area.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">add</span> <span class="pre">&lt;file&gt;</span></code>: Adds a file to the staging area.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">commit</span> <span class="pre">-m</span> <span class="pre">&quot;&lt;message&gt;&quot;</span></code>: Commits the changes in the staging area to the repository.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span></code>: Pushes your changes to the remote repository.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code>: Pulls changes from the remote repository to your local repository.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">log</span></code>: Shows the commit history of the repository.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">branch</span></code>: Shows the branches in the repository.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">&lt;branch-name&gt;</span></code>: Switches to the specified branch.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">-b</span> <span class="pre">&lt;branch-name&gt;</span></code>: Creates a new branch and switches to it.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">merge</span> <span class="pre">&lt;branch-name&gt;</span></code>: Merges the specified branch into the current branch.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">remote</span> <span class="pre">-v</span></code>: Shows the remote repositories associated with your local repository.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">remote</span> <span class="pre">add</span> <span class="pre">&lt;name&gt;</span> <span class="pre">&lt;url&gt;</span></code>: Adds a new remote repository to your local repository.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">remote</span> <span class="pre">remove</span> <span class="pre">&lt;name&gt;</span></code>: Removes a remote repository from your local repository.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">fetch</span></code>: Fetches changes from the remote repository.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">reset</span> <span class="pre">--hard</span> <span class="pre">HEAD~1</span></code>: Resets the working directory and staging area to the commit before the last commit.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">reset</span> <span class="pre">--soft</span> <span class="pre">HEAD~1</span></code>: Resets the staging area to the commit before the last commit.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">reset</span> <span class="pre">--hard</span> <span class="pre">&lt;commit-hash&gt;</span></code>: Resets the working directory and staging area to the specified commit.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">blame</span> <span class="pre">&lt;file&gt;</span></code>: Shows the commit history of a file, including who made each change.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span></code>: Shows the differences between the working directory and the staging area.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">diff</span> <span class="pre">--staged</span></code>: Shows the differences between the staging area and the repository.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">stash</span></code>: Stashes changes in the working directory and staging area.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">stash</span> <span class="pre">pop</span></code>: Applies the most recent stash to the working directory and staging area.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">stash</span> <span class="pre">list</span></code>: Shows a list of stashes.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">tag</span> <span class="pre">&lt;tag-name&gt;</span></code>: Creates a tag for the current commit.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">tag</span> <span class="pre">-a</span> <span class="pre">&lt;tag-name&gt;</span> <span class="pre">-m</span> <span class="pre">&quot;&lt;message&gt;&quot;</span></code>: Creates an annotated tag for the current commit.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">tag</span></code>: Shows the tags in the repository.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">--tags</span></code>: Pushes tags to the remote repository.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">push</span> <span class="pre">origin</span> <span class="pre">--delete</span> <span class="pre">&lt;branch-name&gt;</span></code>: Deletes a remote branch.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">branch</span> <span class="pre">-d</span> <span class="pre">&lt;branch-name&gt;</span></code>: Deletes a local branch.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">config</span> <span class="pre">--global</span> <span class="pre">user.name</span> <span class="pre">&quot;Your</span> <span class="pre">Name&quot;</span></code>: Configures your Git username.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">bisect</span></code>: Helps you find the commit that introduced a bug.</p></li>
+</ul>
+<p>These are just a few of the many <cite>git</cite> commands available. You can find more commands and options in the <a class="reference external" href="https://git-scm.com/doc">git documentation</a>.</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="git-basics.html" class="btn btn-neutral float-left" title="Git Basics" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="git-best-practices.html" class="btn btn-neutral float-right" title="Git Best Practices" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

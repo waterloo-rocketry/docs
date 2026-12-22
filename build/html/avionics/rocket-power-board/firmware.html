@@ -1,0 +1,397 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rocket Power Board Firmware Design Specification &mdash; Waterloo Rocketry Documentation  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ea3174ff" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="SRAD Altimeter" href="../srad-altimeter/index.html" />
+    <link rel="prev" title="Rocket Power Board" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Waterloo Rocketry Documentation
+              <img src="../../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Standards &amp; Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../standards-tutorials/git-tutorial/index.html">Git Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../standards-tutorials/electrical/index.html">Electrical Standards &amp; Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../standards-tutorials/firmware/index.html">Firmware Standards &amp; Tutorials</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Avionics</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../integration/index.html">Avionics Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rocketcan/index.html">RocketCAN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../camera-logger-board/index.html">Camera &amp; Logger Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gps-board/index.html">GPS Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../live-telemetry/index.html">Live Telemetry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../remote-arming/index.html">Remote Arming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../injector-sensor-hub/index.html">Injector Sensor Hub</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Rocket Power Board</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Rocket Power Board Firmware Design Specification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overview">Overview</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#reference-documents">Reference Documents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#initialization">Initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#runtime">Runtime</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#heart-beat">Heart Beat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#power-output-control">Power output control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sensor-reading">Sensor Reading</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#health-check">Health Check</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#can-communication">CAN Communication</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#can-message-sent-by-firmware">CAN Message Sent by Firmware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#can-message-handled-by-firmware">CAN Message Handled by Firmware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#general-board-status-board-specific-error-field-usage">GENERAL_BOARD_STATUS board specific error field usage</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../srad-altimeter/index.html">SRAD Altimeter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usb-debug/index.html">USB Debug</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Electrical GSE and Mission Control</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/rlcs-v3/index.html">Remote Launch Control System (RLCS) V3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/rlcs-v4/index.html">Remote Launch Control System (RLCS) V4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/daq/index.html">Data Acquisition System (DAQ)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/auto-antenna-tower/index.html">Automated Antenna Tower</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Firmware Libraries</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../firmware-library/rocketlib/index.html">rocketlib</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Controls</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../controls/canards-firmware/index.html">Canards Firmware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../controls/canards-electrical/index.html">Canards Electrical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../controls/canards-mechanical/index.html">Canards Mechanical</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Software</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../software/minerva/index.html">Minerva Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../software/omnibus/index.html">Omnibus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../software/parsley/index.html">Parsley</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Recovery</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../recovery/brb/index.html">BigRedBee GPS Tracker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recovery/st-pats/index.html">ST PATS</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Infrastructure</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../infrastructure/equipments.html">Equipments</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Templates</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../templates/template-board/index.html">TEMPLATE board</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Waterloo Rocketry Documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Rocket Power Board</a></li>
+      <li class="breadcrumb-item active">Rocket Power Board Firmware Design Specification</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/waterloo-rocketry/docs/blob/main/avionics/rocket-power-board/firmware.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="rocket-power-board-firmware-design-specification">
+<h1>Rocket Power Board Firmware Design Specification<a class="headerlink" href="#rocket-power-board-firmware-design-specification" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>Rocket Power Board firmware is responsible for report various voltage and current data to CAN bus, and turn on/off 12V and 5V rail based on CAN command.</p>
+<section id="reference-documents">
+<h3>Reference Documents<a class="headerlink" href="#reference-documents" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference external" href="https://ww1.microchip.com/downloads/en/DeviceDoc/40001943A.pdf">PIC18F26K83(MCU) Datasheet</a></p></li>
+<li><p><a class="reference external" href="https://www.ti.com/lit/ds/symlink/tps25947.pdf">eFuse Datasheet</a></p></li>
+</ul>
+</section>
+</section>
+<section id="initialization">
+<h2>Initialization<a class="headerlink" href="#initialization" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Setup to use external oscillator</p></li>
+<li><p>Initialize all pins</p></li>
+<li><p>Setup PPS(Peripheral Pin Select) for all peripherals</p></li>
+<li><p>Initialize ADC, setup to use FVR(Fixed Voltage Reference)</p></li>
+<li><p>Initialize CAN module with canlib</p></li>
+</ol>
+</section>
+<section id="runtime">
+<h2>Runtime<a class="headerlink" href="#runtime" title="Link to this heading"></a></h2>
+<section id="heart-beat">
+<h3>Heart Beat<a class="headerlink" href="#heart-beat" title="Link to this heading"></a></h3>
+<p>Blue LED shall toggle every 500ms.</p>
+</section>
+<section id="power-output-control">
+<h3>Power output control<a class="headerlink" href="#power-output-control" title="Link to this heading"></a></h3>
+<p>Refer to <a class="reference internal" href="#can-message-handled-by-firmware">CAN Message Handled by Firmware</a> section below. 5V output enable is controlled by <code class="docutils literal notranslate"><span class="pre">5V_Fuse_RST/EN</span></code> pin on the eFuse, when 5V output is enabled , the White LED shall light up. 12V output enable is controlled by <code class="docutils literal notranslate"><span class="pre">12V_Fuse_RST/EN</span></code> pin on the eFuse, when 12V output is enabled , the Red LED shall light up. Both 5V and 12V output shall be enabled at power-up.</p>
+</section>
+<section id="sensor-reading">
+<h3>Sensor Reading<a class="headerlink" href="#sensor-reading" title="Link to this heading"></a></h3>
+<p>Refer to <a class="reference internal" href="#can-message-sent-by-firmware">CAN Message Sent by Firmware</a> section below.</p>
+</section>
+<section id="health-check">
+<h3>Health Check<a class="headerlink" href="#health-check" title="Link to this heading"></a></h3>
+<p>Health check shall be performed every 250 ms, immediately after sensor polling. All health check erros are signaled through <code class="docutils literal notranslate"><span class="pre">GENERAL_BOARD_STATUS</span></code> CAN Message. Note <code class="docutils literal notranslate"><span class="pre">12V_EFUSE_FAULT</span></code> and <code class="docutils literal notranslate"><span class="pre">5V_EFUSE_FAULT</span></code> are board specific error, refer to <a class="reference internal" href="#general-board-status-board-specific-error-field-usage">GENERAL_BOARD_STATUS board specific error field usage</a> section below.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Errors signaled by health check</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Condition</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>5V_OVER_CURRENT</p></td>
+<td><p>I <sub>5V_out</sub> &gt; 1.8 A</p></td>
+</tr>
+<tr class="row-odd"><td><p>5V_OVER_VOLTAGE</p></td>
+<td><p>V <sub>5V_out</sub> &gt; 5.2 V</p></td>
+</tr>
+<tr class="row-even"><td><p>5V_UNDER_VOLTAGE</p></td>
+<td><p>V <sub>5V_out</sub> &lt; 4.5 V</p></td>
+</tr>
+<tr class="row-odd"><td><p>12V_OVER_CURRENT</p></td>
+<td><p>I <sub>12V_out</sub> &gt; 2.3 A</p></td>
+</tr>
+<tr class="row-even"><td><p>BATT_OVER_CURRENT</p></td>
+<td><p>I <sub>BATT</sub> &gt; 4.5 A</p></td>
+</tr>
+<tr class="row-odd"><td><p>BATT_OVER_VOLTAGE</p></td>
+<td><p>V <sub>BATT</sub> &gt; 12.7 V</p></td>
+</tr>
+<tr class="row-even"><td><p>BATT_UNDER_VOLTAGE</p></td>
+<td><p>V <sub>BATT</sub> &lt; 11.4 V</p></td>
+</tr>
+<tr class="row-odd"><td><p>12V_EFUSE_FAULT</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">12V_Fuse_FLT</span></code> = 0 (Fault signal is active low)</p></td>
+</tr>
+<tr class="row-even"><td><p>5V_EFUSE_FAULT</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">5V_Fuse_FLT</span></code> = 0 (Fault signal is active low)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="can-communication">
+<h2>CAN Communication<a class="headerlink" href="#can-communication" title="Link to this heading"></a></h2>
+<section id="can-message-sent-by-firmware">
+<h3>CAN Message Sent by Firmware<a class="headerlink" href="#can-message-sent-by-firmware" title="Link to this heading"></a></h3>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-text">CAN Message Sent by Firmware</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 65.0%" />
+<col style="width: 10.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Message Type</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Period</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SENSOR_ANALOG.BATT_VOLT</p></td>
+<td><p>LiPo voltage</p></td>
+<td><p>250 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p>SENSOR_ANALOG.BATT_CURR</p></td>
+<td><p>LiPo output current</p></td>
+<td><p>250 ms</p></td>
+</tr>
+<tr class="row-even"><td><p>SENSOR_ANALOG.12V_CURR</p></td>
+<td><p>12V rail output current</p></td>
+<td><p>250 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p>SENSOR_ANALOG.5V_VOLT</p></td>
+<td><p>5V rail voltage</p></td>
+<td><p>250 ms</p></td>
+</tr>
+<tr class="row-even"><td><p>SENSOR_ANALOG.5V_CURR</p></td>
+<td><p>5V rail output current</p></td>
+<td><p>250 ms</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="can-message-handled-by-firmware">
+<h3>CAN Message Handled by Firmware<a class="headerlink" href="#can-message-handled-by-firmware" title="Link to this heading"></a></h3>
+<p>CAN Message handled in both rocket and payload configuration</p>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-text">CAN Message handled in both rocket and payload configuration</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Message Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RESET_CMD</p></td>
+<td><p>Reset board if targeted(check with <code class="docutils literal notranslate"><span class="pre">check_board_need_reset</span></code> function in canlib)</p></td>
+</tr>
+</tbody>
+</table>
+<p>CAN Message handled in rocket configuration only <code class="docutils literal notranslate"><span class="pre">(BOARD_INST_UNIQUE_ID</span> <span class="pre">=</span> <span class="pre">BOARD_UNIQUE_ID_ROCKET)</span></code></p>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-text">CAN Message handled in rocket configuration only</span><a class="headerlink" href="#id4" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Message Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ACTUATOR_CMD.12V_RAIL_ROCKET</p></td>
+<td><p>Turn on/off 12V power output through eFuse</p></td>
+</tr>
+<tr class="row-odd"><td><p>ACTUATOR_CMD.5V_RAIL_ROCKET</p></td>
+<td><p>Turn on/off 5V power output through eFuse</p></td>
+</tr>
+</tbody>
+</table>
+<p>CAN Message handled in payload configuration only <code class="docutils literal notranslate"><span class="pre">(BOARD_INST_UNIQUE_ID</span> <span class="pre">=</span> <span class="pre">BOARD_UNIQUE_ID_PAYLOAD)</span></code></p>
+<table class="docutils align-default" id="id5">
+<caption><span class="caption-text">CAN Message handled in payload configuration only</span><a class="headerlink" href="#id5" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Message Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ACTUATOR_CMD.12V_RAIL_PAYLOAD</p></td>
+<td><p>Turn on/off 12V power output through eFuse</p></td>
+</tr>
+<tr class="row-odd"><td><p>ACTUATOR_CMD.5V_RAIL_PAYLOAD</p></td>
+<td><p>Turn on/off 5V power output through eFuse</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="general-board-status-board-specific-error-field-usage">
+<h3>GENERAL_BOARD_STATUS board specific error field usage<a class="headerlink" href="#general-board-status-board-specific-error-field-usage" title="Link to this heading"></a></h3>
+<table class="docutils align-default" id="id6">
+<caption><span class="caption-text">GENERAL_BOARD_STATUS board_error_bitfield Bit definition</span><a class="headerlink" href="#id6" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 60.0%" />
+<col style="width: 15.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Bitfield Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Offset</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>12V_EFUSE_FAULT</p></td>
+<td><p>12V output eFuse Fault</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>5V_EFUSE_FAULT</p></td>
+<td><p>5V output eFuse Fault</p></td>
+<td><p>1</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Rocket Power Board" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../srad-altimeter/index.html" class="btn btn-neutral float-right" title="SRAD Altimeter" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,315 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAQ Test Playbook &mdash; Waterloo Rocketry Documentation  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=ea3174ff" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Raspberry Pi Imaging Procedure" href="raspberry-pi-imaging.html" />
+    <link rel="prev" title="Calibrations" href="../sensor-calibrations.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Waterloo Rocketry Documentation
+              <img src="../../../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Standards &amp; Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../standards-tutorials/git-tutorial/index.html">Git Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../standards-tutorials/electrical/index.html">Electrical Standards &amp; Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../standards-tutorials/firmware/index.html">Firmware Standards &amp; Tutorials</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Avionics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/integration/index.html">Avionics Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/rocketcan/index.html">RocketCAN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/camera-logger-board/index.html">Camera &amp; Logger Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/gps-board/index.html">GPS Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/live-telemetry/index.html">Live Telemetry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/remote-arming/index.html">Remote Arming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/injector-sensor-hub/index.html">Injector Sensor Hub</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/rocket-power-board/index.html">Rocket Power Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/srad-altimeter/index.html">SRAD Altimeter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/usb-debug/index.html">USB Debug</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Electrical GSE and Mission Control</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../rlcs-v3/index.html">Remote Launch Control System (RLCS) V3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../rlcs-v4/index.html">Remote Launch Control System (RLCS) V4</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Data Acquisition System (DAQ)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../cable-connector.html">DAQ Cable Connector</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../power-board.html">DAQ Power Board</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../patch-panel.html">DAQ Patch Panel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../thermocouple-board.html">Thermocouple Board</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sensors.html">Sensors</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">DAQ Test Playbook</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#system-overview">System Overview</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#which-procedure-to-use">Which Procedure to Use</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#reference-pages">Reference Pages</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#addresses-and-accounts">Addresses and Accounts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#procedures">Procedures</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="raspberry-pi-imaging.html">Raspberry Pi Imaging Procedure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="sensor-configuration.html">Sensor Configuration Procedure</a></li>
+<li class="toctree-l4"><a class="reference internal" href="pre-operation-checkout.html">Pre-Operation Checkout Procedure</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../auto-antenna-tower/index.html">Automated Antenna Tower</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Firmware Libraries</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../firmware-library/rocketlib/index.html">rocketlib</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Controls</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../controls/canards-firmware/index.html">Canards Firmware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../controls/canards-electrical/index.html">Canards Electrical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../controls/canards-mechanical/index.html">Canards Mechanical</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Software</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../software/minerva/index.html">Minerva Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../software/omnibus/index.html">Omnibus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../software/parsley/index.html">Parsley</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Recovery</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../recovery/brb/index.html">BigRedBee GPS Tracker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../recovery/st-pats/index.html">ST PATS</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Infrastructure</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../infrastructure/equipments.html">Equipments</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Templates</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../templates/template-board/index.html">TEMPLATE board</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Waterloo Rocketry Documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Data Acquisition System (DAQ)</a></li>
+      <li class="breadcrumb-item active">DAQ Test Playbook</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/waterloo-rocketry/docs/blob/main/electrical-gse/daq/operations/index.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="daq-test-playbook">
+<h1>DAQ Test Playbook<a class="headerlink" href="#daq-test-playbook" title="Link to this heading"></a></h1>
+<p>This playbook tells you how to prepare the EGSE Data Acquisition System (DAQ) for a test,
+such as a cold flow, a static fire, or a launch. It also tells you how to find and fix common problems.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>PDF copies of this playbook are also available, for printing. Download <code class="docutils literal notranslate"><span class="pre">daq-test-playbook.pdf</span></code> from the
+<a class="reference external" href="https://github.com/waterloo-rocketry/docs/releases/latest">latest release</a>.
+A new release is made each time the docs change on <code class="docutils literal notranslate"><span class="pre">main</span></code>.</p>
+</div>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#system-overview" id="id1">System Overview</a></p></li>
+<li><p><a class="reference internal" href="#which-procedure-to-use" id="id2">Which Procedure to Use</a></p></li>
+<li><p><a class="reference internal" href="#reference-pages" id="id3">Reference Pages</a></p></li>
+<li><p><a class="reference internal" href="#addresses-and-accounts" id="id4">Addresses and Accounts</a></p></li>
+<li><p><a class="reference internal" href="#procedures" id="id5">Procedures</a></p></li>
+</ul>
+</nav>
+<section id="system-overview">
+<h2><a class="toc-backref" href="#id1" role="doc-backlink">System Overview</a><a class="headerlink" href="#system-overview" title="Link to this heading"></a></h2>
+<p>EGSE is the ground support equipment box. It monitors sensor pressures and rocket telemetry.
+The DAQ is the part of EGSE that reads the analog sensors. It has these parts:</p>
+<ul class="simple">
+<li><p><strong>Sensors</strong>, such as pressure transducers (PTs), load cells, and thermocouples.</p></li>
+<li><p><strong>Patch panel boards</strong>. Each sensor cable connects to a DAQ port on a patch panel board.
+The board sends the sensor signal to the LabJack.</p></li>
+<li><p><strong>LabJack T7</strong>. It converts the analog signals into digital voltage readings.</p></li>
+<li><p><strong>Raspberry Pi</strong> (the DAQ computer). It runs the Omnibus services in Docker containers.
+The services read the LabJack, convert voltages into units, log the data, and serve the DAQms dashboard.</p></li>
+</ul>
+<p>Telemetry equipment is also in EGSE, but this playbook does not cover it.</p>
+digraph daq_overview {
+    rankdir=LR;
+    node [shape=rectangle];
+    Sensor -&gt; &quot;Patch panel port\n(Board B, Port P)&quot; -&gt; &quot;LabJack T7\n(AIN channels)&quot; -&gt; &quot;Raspberry Pi\n(Omnibus)&quot; -&gt; &quot;DAQms in your browser\nhttp://daq.local:8080&quot;;
+}<p>Inside the Raspberry Pi, the data moves through these Omnibus services:</p>
+digraph omnibus_services {
+    rankdir=LR;
+    node [shape=rectangle];
+    &quot;omnibus-source-ljm\n(reads LabJack, applies config.py)&quot; -&gt; &quot;omnibus-server\n(message bus)&quot;;
+    &quot;omnibus-server\n(message bus)&quot; -&gt; &quot;omnibus-globallog\n(writes log files)&quot;;
+    &quot;omnibus-server\n(message bus)&quot; -&gt; &quot;omnibus-ws-server / omnibus-ws-bridge&quot; -&gt; &quot;daqms\n(dashboard, port 8080)&quot;;
+}<p>The file <code class="docutils literal notranslate"><span class="pre">config.py</span></code> tells <code class="docutils literal notranslate"><span class="pre">omnibus-source-ljm</span></code> which sensor is on which LabJack channel,
+and how to convert each voltage into a unit such as psi or kg.</p>
+</section>
+<section id="which-procedure-to-use">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">Which Procedure to Use</a><a class="headerlink" href="#which-procedure-to-use" title="Link to this heading"></a></h2>
+<p>There are three procedures. Most tests need only the second and third.</p>
+digraph procedures {
+    rankdir=LR;
+    node [shape=rectangle];
+    Imaging [label=&quot;1. Raspberry Pi Imaging\n(only to fix a problem\nor to reimage the Pi)&quot;, style=dashed];
+    Config [label=&quot;2. Sensor Configuration\n(every test, before test day)&quot;];
+    Checkout [label=&quot;3. Pre-Operation Checkout\n(every test, before operations)&quot;];
+    Imaging -&gt; Config -&gt; Checkout;
+}<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 35.0%" />
+<col style="width: 35.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Procedure</p></th>
+<th class="head"><p>When to do it</p></th>
+<th class="head"><p>Who can do it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="raspberry-pi-imaging.html"><span class="doc">Raspberry Pi Imaging Procedure</span></a></p></td>
+<td><p>Only when the Raspberry Pi has a problem that a reboot does not fix, or when the team decides to reimage it.</p></td>
+<td><p>A team member who knows Linux, SSH, Docker, and Ansible basics.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="sensor-configuration.html"><span class="doc">Sensor Configuration Procedure</span></a></p></td>
+<td><p>Before test day, for every test, after the test’s sensor list is known.</p></td>
+<td><p>Any engineering team member who can type commands in a terminal and edit a text file.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="pre-operation-checkout.html"><span class="doc">Pre-Operation Checkout Procedure</span></a></p></td>
+<td><p>At every test, after sensor configuration and before operations start.</p></td>
+<td><p>Any engineering team member who can type commands in a terminal.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="reference-pages">
+<h2><a class="toc-backref" href="#id3" role="doc-backlink">Reference Pages</a><a class="headerlink" href="#reference-pages" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="../sensor-calibrations.html"><span class="doc">Calibrations</span></a> lists the slope, offset, and unit of all known sensors.</p></li>
+<li><p><a class="reference external" href="https://docs.google.com/document/d/1-1sYyBhg22DjUSoIiEgljnt-mIqE6cLNasndFPfm0uM/edit?tab=t.knphgu7a080p">Appendix A: DAQ Towerside Software Configuration</a>
+is the sign-off form for the Raspberry Pi imaging procedure.</p></li>
+<li><p><a class="reference external" href="https://docs.google.com/spreadsheets/d/1NUkzTGykBTY30KAmgvbSRYDP2Eel0eVXRuOBDazQT8o/edit?gid=0#gid=0">EGSE Port Layout template sheet</a>
+is the sensor sheet that you fill in for each test.</p></li>
+</ul>
+</section>
+<section id="addresses-and-accounts">
+<h2><a class="toc-backref" href="#id4" role="doc-backlink">Addresses and Accounts</a><a class="headerlink" href="#addresses-and-accounts" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SSH login</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ssh</span> <span class="pre">daq&#64;daq.local</span></code>. Ask the software or electrical leads for the password in the <code class="docutils literal notranslate"><span class="pre">#software</span></code> or <code class="docutils literal notranslate"><span class="pre">#electrical</span></code> Slack channel.</p></td>
+</tr>
+<tr class="row-odd"><td><p>DAQms dashboard</p></td>
+<td><p><a class="reference external" href="http://daq.local:8080">http://daq.local:8080</a></p></td>
+</tr>
+<tr class="row-even"><td><p>code-server (file editor in your browser)</p></td>
+<td><p><a class="reference external" href="http://daq.local:9443">http://daq.local:9443</a></p></td>
+</tr>
+<tr class="row-odd"><td><p>DAQ computer wired IP address</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">192.168.0.100</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>WaterlooRocketry network router</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">192.168.0.1</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="procedures">
+<h2><a class="toc-backref" href="#id5" role="doc-backlink">Procedures</a><a class="headerlink" href="#procedures" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="raspberry-pi-imaging.html">Raspberry Pi Imaging Procedure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="sensor-configuration.html">Sensor Configuration Procedure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="pre-operation-checkout.html">Pre-Operation Checkout Procedure</a></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../sensor-calibrations.html" class="btn btn-neutral float-left" title="Calibrations" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="raspberry-pi-imaging.html" class="btn btn-neutral float-right" title="Raspberry Pi Imaging Procedure" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

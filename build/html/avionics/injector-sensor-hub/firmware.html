@@ -1,0 +1,353 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Injector Sensor Hub Firmware Design Specification &mdash; Waterloo Rocketry Documentation  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ea3174ff" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Rocket Power Board" href="../rocket-power-board/index.html" />
+    <link rel="prev" title="Injector Sensor Hub" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Waterloo Rocketry Documentation
+              <img src="../../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Standards &amp; Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../standards-tutorials/git-tutorial/index.html">Git Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../standards-tutorials/electrical/index.html">Electrical Standards &amp; Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../standards-tutorials/firmware/index.html">Firmware Standards &amp; Tutorials</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Avionics</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../integration/index.html">Avionics Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../rocketcan/index.html">RocketCAN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../camera-logger-board/index.html">Camera &amp; Logger Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../gps-board/index.html">GPS Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../live-telemetry/index.html">Live Telemetry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../remote-arming/index.html">Remote Arming</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Injector Sensor Hub</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Injector Sensor Hub Firmware Design Specification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#overview">Overview</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#reference-documents">Reference Documents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#initialization">Initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#runtime">Runtime</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#heart-beat">Heart Beat</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#health-check">Health Check</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sensor-reading">Sensor Reading</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#can-communication">CAN Communication</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#can-message-sent-by-firmware">CAN Message Sent by Firmware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#can-message-handled-by-firmware">CAN Message Handled by Firmware</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#general-board-status-board-specific-error-field-usage">GENERAL_BOARD_STATUS board specific error field usage</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#mathematics-model">Mathematics Model</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#convert-pressure-transducer-adc-pin-voltage-input-to-pressure">Convert pressure transducer ADC pin voltage input to pressure</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../rocket-power-board/index.html">Rocket Power Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../srad-altimeter/index.html">SRAD Altimeter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../usb-debug/index.html">USB Debug</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Electrical GSE and Mission Control</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/rlcs-v3/index.html">Remote Launch Control System (RLCS) V3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/rlcs-v4/index.html">Remote Launch Control System (RLCS) V4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/daq/index.html">Data Acquisition System (DAQ)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/auto-antenna-tower/index.html">Automated Antenna Tower</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Firmware Libraries</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../firmware-library/rocketlib/index.html">rocketlib</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Controls</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../controls/canards-firmware/index.html">Canards Firmware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../controls/canards-electrical/index.html">Canards Electrical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../controls/canards-mechanical/index.html">Canards Mechanical</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Software</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../software/minerva/index.html">Minerva Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../software/omnibus/index.html">Omnibus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../software/parsley/index.html">Parsley</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Recovery</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../recovery/brb/index.html">BigRedBee GPS Tracker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recovery/st-pats/index.html">ST PATS</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Infrastructure</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../infrastructure/equipments.html">Equipments</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Templates</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../templates/template-board/index.html">TEMPLATE board</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Waterloo Rocketry Documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Injector Sensor Hub</a></li>
+      <li class="breadcrumb-item active">Injector Sensor Hub Firmware Design Specification</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/waterloo-rocketry/docs/blob/main/avionics/injector-sensor-hub/firmware.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="injector-sensor-hub-firmware-design-specification">
+<h1>Injector Sensor Hub Firmware Design Specification<a class="headerlink" href="#injector-sensor-hub-firmware-design-specification" title="Link to this heading"></a></h1>
+<section id="overview">
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading"></a></h2>
+<p>Injector Sensor Hub firmware periodically reads analog sensors and reports analog data to CAN, analog sensors include pressure transducers and hall effect sensors.</p>
+<section id="reference-documents">
+<h3>Reference Documents<a class="headerlink" href="#reference-documents" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference external" href="https://ww1.microchip.com/downloads/en/DeviceDoc/40001943A.pdf">PIC18F26K83(MCU) Datasheet</a></p></li>
+<li><p><a class="reference external" href="https://www.ifm.com/ca/en/product/PT5402#documents">IFM PT5402(Pressure Transducer) Datasheet</a></p></li>
+</ul>
+<p>TODO add documentation for OX Hall and Fuel Hall sensors?</p>
+</section>
+</section>
+<section id="initialization">
+<h2>Initialization<a class="headerlink" href="#initialization" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Setup to use external oscillator with 1xPLL</p></li>
+<li><p>Setup PPS(Peripheral Pin Select) for CAN</p></li>
+<li><p>Initialize ADC, setup to use FVR(Fixed Voltage Reference)</p></li>
+<li><p>Initialize CAN module with canlib</p></li>
+</ol>
+</section>
+<section id="runtime">
+<h2>Runtime<a class="headerlink" href="#runtime" title="Link to this heading"></a></h2>
+<section id="heart-beat">
+<h3>Heart Beat<a class="headerlink" href="#heart-beat" title="Link to this heading"></a></h3>
+<p>Red LED shall toggle every 500ms.</p>
+</section>
+<section id="health-check">
+<h3>Health Check<a class="headerlink" href="#health-check" title="Link to this heading"></a></h3>
+<p>Health check shall be performed every 500 ms. All health check erros are signaled through <code class="docutils literal notranslate"><span class="pre">GENERAL_BOARD_STATUS</span></code> CAN Message.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Errors signaled by health check</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Name</p></th>
+<th class="head"><p>Condition</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>5V_OVER_CURRENT</p></td>
+<td><p>I <sub>5V_out</sub> &gt; 100 mA</p></td>
+</tr>
+<tr class="row-odd"><td><p>12V_OVER_CURRENT</p></td>
+<td><p>I <sub>12V_out</sub> &gt; 150 mA</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sensor-reading">
+<h3>Sensor Reading<a class="headerlink" href="#sensor-reading" title="Link to this heading"></a></h3>
+<p>Firmware shall read from the following sensors:</p>
+<ul class="simple">
+<li><p>Oxidizer Pressure Transducer</p></li>
+<li><p>Fuel Pressure Transducer</p></li>
+<li><p>CC Pressure Transducer</p></li>
+<li><p>Fuel Hall Sensor</p></li>
+<li><p>Oxidizer Hall Sensor</p></li>
+</ul>
+<p>ADC voltage reading from PTs shall be converted to pressure using formula described in <a class="reference internal" href="#convert-pressure-transducer-adc-pin-voltage-input-to-pressure">Convert pressure transducer ADC pin voltage input to pressure</a> section. Pressure output is to be send to CAN using <code class="docutils literal notranslate"><span class="pre">SENSOR_ANALOG</span></code> CAN message.</p>
+<p>TODO add blurb about how Hall Sensor reading is handled.</p>
+<p>TODO add 4-20mA pressure transducer current check.</p>
+<p>Refer to <a class="reference internal" href="#can-message-sent-by-firmware">CAN Message Sent by Firmware</a> section below for period of transmission and sensor IDs or refer to <code class="docutils literal notranslate"><span class="pre">analog_sensor_id</span></code> enum definitions.</p>
+</section>
+</section>
+<section id="can-communication">
+<h2>CAN Communication<a class="headerlink" href="#can-communication" title="Link to this heading"></a></h2>
+<section id="can-message-sent-by-firmware">
+<h3>CAN Message Sent by Firmware<a class="headerlink" href="#can-message-sent-by-firmware" title="Link to this heading"></a></h3>
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-text">CAN Message Sent by Firmware</span><a class="headerlink" href="#id2" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 65.0%" />
+<col style="width: 10.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Message Type</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Period</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>GENERAL_BOARD_STATUS</p></td>
+<td><p>Report status_ok healthcheck</p></td>
+<td><p>500 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p>SENSOR_ANALOG.PRESSURE_OX</p></td>
+<td><p>Report Oxidizer Pressure Transducer pressure</p></td>
+<td><p>50 ms</p></td>
+</tr>
+<tr class="row-even"><td><p>SENSOR_ANALOG.PRESSURE_FUEL</p></td>
+<td><p>Report Fuel Pressure Transducer pressure</p></td>
+<td><p>50 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p>SENSOR_ANALOG.PRESSURE_CC</p></td>
+<td><p>Report CC Pressure Transducer pressure</p></td>
+<td><p>50 ms</p></td>
+</tr>
+<tr class="row-even"><td><p>TODO fill</p></td>
+<td><p>Report Fuel Hall Sensor reading</p></td>
+<td><p>250 ms</p></td>
+</tr>
+<tr class="row-odd"><td><p>TODO fill</p></td>
+<td><p>Report Oxidizer Hall Sensor reading</p></td>
+<td><p>250 ms</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="can-message-handled-by-firmware">
+<h3>CAN Message Handled by Firmware<a class="headerlink" href="#can-message-handled-by-firmware" title="Link to this heading"></a></h3>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-text">CAN Message Handled by Firmware</span><a class="headerlink" href="#id3" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Message Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RESET_CMD</p></td>
+<td><p>Reset board if targeted(check with <code class="docutils literal notranslate"><span class="pre">check_board_need_reset</span></code> function in canlib)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="general-board-status-board-specific-error-field-usage">
+<h3>GENERAL_BOARD_STATUS board specific error field usage<a class="headerlink" href="#general-board-status-board-specific-error-field-usage" title="Link to this heading"></a></h3>
+<table class="docutils align-default" id="id4">
+<caption><span class="caption-text">GENERAL_BOARD_STATUS board_error_bitfield Bit definition</span><a class="headerlink" href="#id4" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 60.0%" />
+<col style="width: 15.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Bitfield Name</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Offset</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>PT_OUT_OF_RANGE</p></td>
+<td><p>4-20 mA Pressure transducer signals less that 4mA or more than 20mA</p></td>
+<td><p>0</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="mathematics-model">
+<h2>Mathematics Model<a class="headerlink" href="#mathematics-model" title="Link to this heading"></a></h2>
+<p>TODO add ADC calculations including Vref and resolution for the sensors
+TODO anything else that sensors are doing that I’m not aware of</p>
+<p>Describe common used math equations in the firmware, if the equation is more than one line, then a link to a Matlab model should be provided.</p>
+<section id="convert-pressure-transducer-adc-pin-voltage-input-to-pressure">
+<h3>Convert pressure transducer ADC pin voltage input to pressure<a class="headerlink" href="#convert-pressure-transducer-adc-pin-voltage-input-to-pressure" title="Link to this heading"></a></h3>
+<p>TODO Insert formula here</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Injector Sensor Hub" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../rocket-power-board/index.html" class="btn btn-neutral float-right" title="Rocket Power Board" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

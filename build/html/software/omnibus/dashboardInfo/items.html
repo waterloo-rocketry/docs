@@ -1,0 +1,310 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard item module &mdash; Waterloo Rocketry Documentation  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=ea3174ff" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="GlobalLog" href="../globallog.html" />
+    <link rel="prev" title="Publisher module" href="publisher.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Waterloo Rocketry Documentation
+              <img src="../../../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Standards &amp; Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../standards-tutorials/git-tutorial/index.html">Git Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../standards-tutorials/electrical/index.html">Electrical Standards &amp; Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../standards-tutorials/firmware/index.html">Firmware Standards &amp; Tutorials</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Avionics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/integration/index.html">Avionics Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/rocketcan/index.html">RocketCAN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/camera-logger-board/index.html">Camera &amp; Logger Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/gps-board/index.html">GPS Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/live-telemetry/index.html">Live Telemetry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/remote-arming/index.html">Remote Arming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/injector-sensor-hub/index.html">Injector Sensor Hub</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/rocket-power-board/index.html">Rocket Power Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/srad-altimeter/index.html">SRAD Altimeter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/usb-debug/index.html">USB Debug</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Electrical GSE and Mission Control</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../electrical-gse/rlcs-v3/index.html">Remote Launch Control System (RLCS) V3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../electrical-gse/rlcs-v4/index.html">Remote Launch Control System (RLCS) V4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../electrical-gse/daq/index.html">Data Acquisition System (DAQ)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../electrical-gse/auto-antenna-tower/index.html">Automated Antenna Tower</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Firmware Libraries</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../firmware-library/rocketlib/index.html">rocketlib</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Controls</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../controls/canards-firmware/index.html">Canards Firmware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../controls/canards-electrical/index.html">Canards Electrical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../controls/canards-mechanical/index.html">Canards Mechanical</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Software</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../minerva/index.html">Minerva Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Omnibus</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../development.html">Omnibus Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html">Omnibus - Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sources.html">Sources</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../sinks.html">Sinks</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../dashboard.html">Dashboard</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../dashboard.html#key-features">Key Features</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../dashboard.html#developer-documentation">Developer Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../globallog.html">GlobalLog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gpsd.html">GPSD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interamap.html">Interamap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../printer.html">Printer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../txtconsole.html">TxtConsole</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../parsley/index.html">Parsley</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Recovery</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../recovery/brb/index.html">BigRedBee GPS Tracker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../recovery/st-pats/index.html">ST PATS</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Infrastructure</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../infrastructure/equipments.html">Equipments</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Templates</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../templates/template-board/index.html">TEMPLATE board</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Waterloo Rocketry Documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Omnibus</a></li>
+          <li class="breadcrumb-item"><a href="../sinks.html">Sinks</a></li>
+          <li class="breadcrumb-item"><a href="../dashboard.html">Dashboard</a></li>
+      <li class="breadcrumb-item active">Dashboard item module</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/waterloo-rocketry/docs/blob/main/software/omnibus/dashboardInfo/items.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="dashboard-item-module">
+<h1>Dashboard item module<a class="headerlink" href="#dashboard-item-module" title="Link to this heading"></a></h1>
+<p>This module defines the <code class="docutils literal notranslate"><span class="pre">DashboardItem</span></code> class, which serves as the abstract base class
+(template) for all dashboard widgets. Subclasses should extend <code class="docutils literal notranslate"><span class="pre">DashboardItem</span></code> and
+implement or override specific methods to define their behavior, parameters, and appearance.</p>
+<section id="classes">
+<span id="module-dashboard_item"></span><h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
+<section id="dashboarditem">
+<h3>DashboardItem<a class="headerlink" href="#dashboarditem" title="Link to this heading"></a></h3>
+<p>Abstract superclass for all dashboard items. Manages common UI behavior (resizing,
+parameter trees, mouse interactions) and defines the interface subclasses must implement.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="dashboard_item.DashboardItem">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">dashboard_item.</span></span><span class="sig-name descname"><span class="pre">DashboardItem</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dashboard</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dashboard_item.DashboardItem" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dashboard</strong> – The parent <code class="docutils literal notranslate"><span class="pre">Dashboard</span></code> instance to which this item belongs.</p></li>
+<li><p><strong>params</strong> – Optional JSON string of serialized parameters to restore state.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Methods</strong></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="dashboard_item.DashboardItem.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dashboard</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dashboard_item.DashboardItem.__init__" title="Link to this definition"></a></dt>
+<dd><p>Initialize the widget:
+- Store the <code class="docutils literal notranslate"><span class="pre">dashboard</span></code> reference.
+- Enable mouse tracking for resize handles.
+- Initialize corner-grab state (size, index, flags).
+- Create a <code class="docutils literal notranslate"><span class="pre">pyqtgraph.Parameter</span></code> group with <code class="docutils literal notranslate"><span class="pre">&quot;width&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;height&quot;</span></code> children.
+- Call <code class="docutils literal notranslate"><span class="pre">add_parameters()</span></code> to insert widget-specific parameters.
+- Wrap parameters in a custom <code class="docutils literal notranslate"><span class="pre">ParameterTree</span></code> for display.
+- Restore state from <code class="docutils literal notranslate"><span class="pre">params</span></code> if provided and set up resize callbacks.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="dashboard_item.DashboardItem.resizeEvent">
+<span class="sig-name descname"><span class="pre">resizeEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dashboard_item.DashboardItem.resizeEvent" title="Link to this definition"></a></dt>
+<dd><p>Called when the widget is resized. Updates the <code class="docutils literal notranslate"><span class="pre">&quot;width&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;height&quot;</span></code> parameters
+to match the new size and invokes the dashboard’s resize callback.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="dashboard_item.DashboardItem.add_parameters">
+<span class="sig-name descname"><span class="pre">add_parameters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">Parameter</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#dashboard_item.DashboardItem.add_parameters" title="Link to this definition"></a></dt>
+<dd><p>Return a list of <code class="docutils literal notranslate"><span class="pre">pyqtgraph.Parameter</span></code> objects defining this widget’s custom
+properties (aside from size). Called once when the item is added.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="dashboard_item.DashboardItem.get_name">
+<span class="sig-name descname"><span class="pre">get_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#dashboard_item.DashboardItem.get_name" title="Link to this definition"></a></dt>
+<dd><p><strong>Abstract/static method.</strong> Return a human-friendly name for this item type.
+Must be overridden by subclasses (default raises <code class="docutils literal notranslate"><span class="pre">NotImplementedError</span></code>).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="dashboard_item.DashboardItem.get_parameters">
+<span class="sig-name descname"><span class="pre">get_parameters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Parameter</span></span></span><a class="headerlink" href="#dashboard_item.DashboardItem.get_parameters" title="Link to this definition"></a></dt>
+<dd><p>Return the root <code class="docutils literal notranslate"><span class="pre">pyqtgraph.Parameter</span></code> group containing all parameters
+(size + custom) for this widget. Used to build the property panel.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="dashboard_item.DashboardItem.get_serialized_parameters">
+<span class="sig-name descname"><span class="pre">get_serialized_parameters</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">str</span></span></span><a class="headerlink" href="#dashboard_item.DashboardItem.get_serialized_parameters" title="Link to this definition"></a></dt>
+<dd><p>Serialize the current parameter state to a JSON string suitable for saving
+to a dashboard configuration file.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="dashboard_item.DashboardItem.on_delete">
+<span class="sig-name descname"><span class="pre">on_delete</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#dashboard_item.DashboardItem.on_delete" title="Link to this definition"></a></dt>
+<dd><p>Called when this widget is removed from the dashboard. Subclasses may override
+to clean up subscriptions or resources (default is a no-op).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="dashboard_item.DashboardItem.dynamic_corner_size">
+<span class="sig-name descname"><span class="pre">dynamic_corner_size</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span></span></span><a class="headerlink" href="#dashboard_item.DashboardItem.dynamic_corner_size" title="Link to this definition"></a></dt>
+<dd><p>Compute and return the size of the corner “grabber” handle based on the widget’s
+dimensions and the dashboard’s <code class="docutils literal notranslate"><span class="pre">mouse_resize</span></code> setting (0 if resizing is disabled).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="dashboard_item.DashboardItem.mousePressEvent">
+<span class="sig-name descname"><span class="pre">mousePressEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dashboard_item.DashboardItem.mousePressEvent" title="Link to this definition"></a></dt>
+<dd><p>If the click occurs within a corner “grabber” region (and resizing is enabled),
+begin resizing mode; otherwise, defer to the base <code class="docutils literal notranslate"><span class="pre">QWidget</span></code> handler.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="dashboard_item.DashboardItem.mouseMoveEvent">
+<span class="sig-name descname"><span class="pre">mouseMoveEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dashboard_item.DashboardItem.mouseMoveEvent" title="Link to this definition"></a></dt>
+<dd><p>Change the mouse cursor to indicate resize readiness when hovering over a
+corner handle; reset the cursor otherwise.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="dashboard_item.DashboardItem.mouseReleaseEvent">
+<span class="sig-name descname"><span class="pre">mouseReleaseEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dashboard_item.DashboardItem.mouseReleaseEvent" title="Link to this definition"></a></dt>
+<dd><p>End resizing mode on mouse release, reset grab state, and recompute corner handle size;
+otherwise, pass the event to the base handler.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="dashboard_item.DashboardItem.corner_hit">
+<span class="sig-name descname"><span class="pre">corner_hit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#dashboard_item.DashboardItem.corner_hit" title="Link to this definition"></a></dt>
+<dd><p>Check whether the given point (a <code class="docutils literal notranslate"><span class="pre">QPoint</span></code> in widget coordinates) lies within any
+of the four resize handles. If so, update <code class="docutils literal notranslate"><span class="pre">corner_index</span></code> and return <code class="docutils literal notranslate"><span class="pre">True</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="dashboard_item.DashboardItem.paintEvent">
+<span class="sig-name descname"><span class="pre">paintEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dashboard_item.DashboardItem.paintEvent" title="Link to this definition"></a></dt>
+<dd><p>Override the paint event to draw the corner grab handles when the mouse is
+hovering over them.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="dashboard_item.DashboardItem.draw_corner">
+<span class="sig-name descname"><span class="pre">draw_corner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">painter</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dashboard_item.DashboardItem.draw_corner" title="Link to this definition"></a></dt>
+<dd><p>Draw the four invisible corner rectangles and, if active, fill the current
+corner grabber to indicate it can be dragged.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="publisher.html" class="btn btn-neutral float-left" title="Publisher module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../globallog.html" class="btn btn-neutral float-right" title="GlobalLog" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

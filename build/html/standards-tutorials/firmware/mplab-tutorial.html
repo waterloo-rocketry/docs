@@ -1,0 +1,301 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MPLAB &amp; PIC Firmware Tutorial &mdash; Waterloo Rocketry Documentation  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ea3174ff" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="STM32 + FreeRTOS Tutorial" href="stm32-freertos.html" />
+    <link rel="prev" title="Setup clang-format and clang-tidy" href="clang-format-tidy.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Waterloo Rocketry Documentation
+              <img src="../../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Standards &amp; Tutorials</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../git-tutorial/index.html">Git Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../electrical/index.html">Electrical Standards &amp; Tutorials</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Firmware Standards &amp; Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="embedded-coding-standard.html">Embedded (Firmware) Coding Standard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clang-format-tidy.html">Setup clang-format and clang-tidy</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">MPLAB &amp; PIC Firmware Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#prerequisites">Prerequisites</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#install-ide-and-compiler">Install IDE and Compiler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#mplab-is-awful">MPLAB is Awful</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#power-on-one">Power on, one</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#read-the-datasheet">Read the Datasheet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#yo-fuck-ansel">Yo, fuck ANSEL</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="stm32-freertos.html">STM32 + FreeRTOS Tutorial</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Avionics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/integration/index.html">Avionics Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/rocketcan/index.html">RocketCAN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/camera-logger-board/index.html">Camera &amp; Logger Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/gps-board/index.html">GPS Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/live-telemetry/index.html">Live Telemetry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/remote-arming/index.html">Remote Arming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/injector-sensor-hub/index.html">Injector Sensor Hub</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/rocket-power-board/index.html">Rocket Power Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/srad-altimeter/index.html">SRAD Altimeter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/usb-debug/index.html">USB Debug</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Electrical GSE and Mission Control</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/rlcs-v3/index.html">Remote Launch Control System (RLCS) V3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/rlcs-v4/index.html">Remote Launch Control System (RLCS) V4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/daq/index.html">Data Acquisition System (DAQ)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/auto-antenna-tower/index.html">Automated Antenna Tower</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Firmware Libraries</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../firmware-library/rocketlib/index.html">rocketlib</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Controls</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../controls/canards-firmware/index.html">Canards Firmware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../controls/canards-electrical/index.html">Canards Electrical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../controls/canards-mechanical/index.html">Canards Mechanical</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Software</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../software/minerva/index.html">Minerva Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../software/omnibus/index.html">Omnibus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../software/parsley/index.html">Parsley</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Recovery</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../recovery/brb/index.html">BigRedBee GPS Tracker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recovery/st-pats/index.html">ST PATS</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Infrastructure</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../infrastructure/equipments.html">Equipments</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Templates</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../templates/template-board/index.html">TEMPLATE board</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Waterloo Rocketry Documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Firmware Standards &amp; Tutorials</a></li>
+      <li class="breadcrumb-item active">MPLAB &amp; PIC Firmware Tutorial</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/waterloo-rocketry/docs/blob/main/standards-tutorials/firmware/mplab-tutorial.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="mplab-pic-firmware-tutorial">
+<h1>MPLAB &amp; PIC Firmware Tutorial<a class="headerlink" href="#mplab-pic-firmware-tutorial" title="Link to this heading"></a></h1>
+<section id="prerequisites">
+<h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>An assembled copy of the 2022 electrical tutorial board.</p></li>
+</ul>
+<blockquote>
+<div><div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Due to supply chain issues we had to go with a different microcontroller than was originally intended so the potentiometer isn’t usable for analog input without doing some complex bodges. Thus, it is optional for the purposes of this tutorial.</p>
+</div>
+</div></blockquote>
+<ul class="simple">
+<li><p>A basic understanding of KiCad.</p></li>
+<li><p>The KiCad files for the 2022 tutorial board.</p></li>
+<li><p>A basic understanding of C.</p></li>
+</ul>
+</section>
+<section id="install-ide-and-compiler">
+<h2>Install IDE and Compiler<a class="headerlink" href="#install-ide-and-compiler" title="Link to this heading"></a></h2>
+<p>We use the <a class="reference external" href="https://www.microchip.com/en-us/tools-resources/develop/mplab-x-ide">MPLAB X IDE</a> and the <a class="reference external" href="https://www.microchip.com/en-us/tools-resources/develop/mplab-xc-compilers">XC8 and XC16</a> compilers from Microchip.</p>
+</section>
+<section id="mplab-is-awful">
+<h2>MPLAB is Awful<a class="headerlink" href="#mplab-is-awful" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>So, let’s use it to create a project! First, open the MPLAB IDE and create a project (File → New Project).</p></li>
+<li><p>Leave the default of Microchip Embedded Standalone Project.</p></li>
+<li><p>Under “Device”, input the name of the microcontroller we are writing this code for. Leave “Tool” as “No Tool” for now.</p></li>
+</ol>
+<blockquote>
+<div><div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>You can find this in KiCad. Typically when writing firmware it will be much easier to read things like part numbers and pinouts from the schematic as opposed to the PCB. Open up the schematic now and leave it open, we’ll need it later.</p>
+</div>
+</div></blockquote>
+<ol class="arabic simple" start="4">
+<li><p>Select the version of XC8 that you have installed.</p></li>
+<li><p>Give the project a name and hit the browse button to find a place to store it. Leave encoding alone.</p></li>
+</ol>
+<blockquote>
+<div><div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Unless you check “Use project location as the project folder”, MPLAB will create a new folder (with the project’s name) and put it inside the location you selected. This can be fine, it just depends on what you want.</p>
+</div>
+</div></blockquote>
+<ol class="arabic simple" start="6">
+<li><p>We now have a very barebones project. As you can see from the file browser on the left, there isn’t even a main.c!</p></li>
+</ol>
+</section>
+<section id="power-on-one">
+<h2>Power on, one<a class="headerlink" href="#power-on-one" title="Link to this heading"></a></h2>
+<ol class="arabic">
+<li><p>The first sign of life on any board is a heartbeat. Specifically, a blinking LED heartbeat. Let’s do that.</p></li>
+<li><p>Add a <code class="docutils literal notranslate"><span class="pre">main.c</span></code> by adding a new file (File → New File) and under the “Microchip Embedded / XC8 Compiler” folder selecting <code class="docutils literal notranslate"><span class="pre">main.c</span></code>. Make sure to set the file name to <code class="docutils literal notranslate"><span class="pre">main</span></code>.</p></li>
+<li><p>With PIC microcontrollers, we control everything by reading from and writing to special named registers. These registers do everything from turning on and off output pins to configuring complicated peripherals like a CAN bus.
+Let’s blink the red LED, which we can see on the schematic is connected to pin <code class="docutils literal notranslate"><span class="pre">RA1/ICSPCLK</span></code>. First, we need to tell the PIC that we want to use that pin (referred to as <code class="docutils literal notranslate"><span class="pre">RA1</span></code>) as a digital output. We do that by writing to the <code class="docutils literal notranslate"><span class="pre">TRISA1</span></code> register inside our main function:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">TRISA1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="c1">// Set A1 to be an output</span>
+</pre></div>
+</div>
+<p>Now that the pin is set as an output, we can turn the LED on or off by writing a 1 or a 0 to the <code class="docutils literal notranslate"><span class="pre">LATA1</span></code> register. Try to make a while loop that will blink the LED on and off forever!</p>
+</li>
+</ol>
+<blockquote>
+<div><div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>An easy way of adding a delay is to busyloop. Try using a for loop that does nothing 1000 times as a delay.</p>
+</div>
+</div></blockquote>
+<ol class="arabic" start="4">
+<li><p>Lastly, we need to insert a magic line that unfortunately is necessary for everything to work. Put the following above your main function:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#pragma config FOSC = INTOSC</span>
+</pre></div>
+</div>
+<p>This tells the PIC that it should use its internal oscillator as its clock, which is how it knows when to run the next instruction in your code. For some godforsaken reason the default is to use an external oscillator, which, as you may have noticed, doesn’t exist on the tutorial board.</p>
+</li>
+<li><p>Now, time to test your code! Please call someone who knows how to program PICs over, there are just too many things that can go wrong here to explain them all in this guide.</p></li>
+</ol>
+</section>
+<section id="read-the-datasheet">
+<h2>Read the Datasheet<a class="headerlink" href="#read-the-datasheet" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Congratulations on your first PIC program! Now, lets dive a little deeper and explain how I came up with the magic registers you needed to set to make that work.</p></li>
+<li><p>Starting with the schematic, recall that the LED is connected to the pin labeled <code class="docutils literal notranslate"><span class="pre">RA1/ICSPCLK</span></code>. The <code class="docutils literal notranslate"><span class="pre">/</span></code> means the pin has two functions, it is both <code class="docutils literal notranslate"><span class="pre">RA1</span></code> (the normal name for it) and <code class="docutils literal notranslate"><span class="pre">ICSPCLK</span></code> (a special pin used to program the PIC). Since <code class="docutils literal notranslate"><span class="pre">ICSPCLK</span></code> is only used for programming, we can ignore it and just treat the pin as <code class="docutils literal notranslate"><span class="pre">RA1</span></code>.
+Let’s break down what <code class="docutils literal notranslate"><span class="pre">RA1</span></code> means. The <code class="docutils literal notranslate"><span class="pre">R</span></code> can be ignored, it just differentiates this pin from something like a power pin (<code class="docutils literal notranslate"><span class="pre">VDD</span></code> or <code class="docutils literal notranslate"><span class="pre">VSS</span></code>). The <code class="docutils literal notranslate"><span class="pre">A1</span></code> means that this is pin 1 of port A. When we start to deal with PICs that have more pins, there will be more ports (typically A, B and C), each of which has (typically 8) numbered pins. Now, how do we control this pin?</p></li>
+<li><p>To learn how to do this, we will need to turn to <strong>The Datasheet</strong>. To find it, go to the product page for the specific PIC we are using (in this case <a class="reference external" href="https://www.microchip.com/en-us/product/PIC12F1501">here</a>) and click the “Download Data Sheet” link. <strong>The Datasheet</strong> is a very long document that details every bit of functionality on the PIC. If there is something you want to know, it is almost certainly somewhere in <strong>The Datasheet</strong>. In our case, somewhere is chapter 11.0, “IO Ports” (page 95).</p></li>
+<li><p>Now, unfortunately the writing of <strong>The Datasheet</strong> isn’t the most beginner friendly. However, on the first page we can see that they call the <code class="docutils literal notranslate"><span class="pre">LATx</span></code> registers “output latch” and talk about writing to them, so we can guess that setting <code class="docutils literal notranslate"><span class="pre">LATx</span></code> is how we control digital outputs.</p></li>
+</ol>
+<blockquote>
+<div><div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The lowercase <code class="docutils literal notranslate"><span class="pre">x</span></code> is a common pattern to notice in PIC datasheets, it means that you should substitute something (a pin number for example) into the name.</p>
+</div>
+</div></blockquote>
+<ol class="arabic simple" start="5">
+<li><p>If we keep reading the first page we get some more general overview and important warnings (which we will need later) and come to a nice diagram which confirms our guess about writing to <code class="docutils literal notranslate"><span class="pre">LATx</span></code> (or in fact to <code class="docutils literal notranslate"><span class="pre">PORTx</span></code>) being how we get data from the “Data bus” into the “Data Register”. We can also see that there is a buffer labeled <code class="docutils literal notranslate"><span class="pre">TRISx</span></code> between the “Data Register” and the “I/O Pin”, this is a good clue. Continuing to read we can skip the next page about alternate pin function and our assumptions are confirmed by the first paragraph on page 97! “Clearing a TRISA bit (= 0) will make the corresponding PORTA pin an output.” This gives us everything we needed earlier: setting the pin to an output by setting <code class="docutils literal notranslate"><span class="pre">TRISA1</span></code> to 0 and controlling the pin’s valve by setting <code class="docutils literal notranslate"><span class="pre">LATA1</span></code>.</p></li>
+<li><p>Now, you might wonder how I knew to substitute <code class="docutils literal notranslate"><span class="pre">A1</span></code> into <code class="docutils literal notranslate"><span class="pre">TRISx</span></code> and <code class="docutils literal notranslate"><span class="pre">LATx</span></code>. If you scroll down to the next page in <strong>The Datasheet</strong> you will get to the “Register Definitions” section. You will find a register definitions section after every section in <strong>The Datasheet</strong>, and it tells you every single bit of every single register associated with that section. Taking a look at “Register 11-3: TRISA” we can see that each bit in the register (corresponding to a specific pin) is labeled, and explained below. We can then refer to those labels in our code, like we just did.</p></li>
+<li><p>Remember how we saw that we could have written to <code class="docutils literal notranslate"><span class="pre">PORTx</span></code> instead of <code class="docutils literal notranslate"><span class="pre">LATx</span></code>? Use the register definitions and make your code also blink the green LED, this time via the <code class="docutils literal notranslate"><span class="pre">PORTA</span></code> register. Upload your code to the board to test it.</p></li>
+</ol>
+</section>
+<section id="yo-fuck-ansel">
+<h2>Yo, fuck ANSEL<a class="headerlink" href="#yo-fuck-ansel" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>Now let’s try to turn an LED on and off in response to the button! We’ve already got the LED control sorted, so all we need to do is to figure out how to read the digital value of the button pin! If you feel confident, <strong>The Datasheet</strong> sections we just went over contain all the information you need to get this working. However, there are a few subtle tripping points I’ll point out below.</p></li>
+<li><p>Right off the bat, we need to know which register we should be reading from. Read through the first page of section 11 and try to figure it out.</p></li>
+</ol>
+<blockquote>
+<div><div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>What’s the difference between reading from <code class="docutils literal notranslate"><span class="pre">LATx</span></code> and <code class="docutils literal notranslate"><span class="pre">PORTx</span></code>?</p>
+</div>
+</div></blockquote>
+<ol class="arabic simple" start="3">
+<li><p>Go ahead and code up your solution based on the register you found above. I’ll spoil the surprise a bit and let you know that it won’t work yet, but its good to have something we can tweak and test with.</p></li>
+<li><p>Now it’s time to debug! Let’s start by using a multimeter to probe the voltage on the pin, to make sure it’s not a hardware issue (as it too often is :anguished:). This is where pulling up the PCB in KiCad can be helpful - if you have both the schematic and the PCB open and you click on something on the schematic it will select it for you in the PCB! This is very helpful for finding where to probe.</p></li>
+</ol>
+<blockquote>
+<div><div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>Remember to be very careful not to short two pins together when probing. Feel free to call someone over to help you figure out the multimeter and how best to probe.</p>
+</div>
+</div></blockquote>
+<ol class="arabic simple" start="5">
+<li><p>Now, you should find that when you press and release the button, the voltage on the pin doesn’t change! First of all make sure you are using the multimeter correctly by probing something you know is +3V3 (eg the +3V3 pad on <code class="docutils literal notranslate"><span class="pre">C1</span></code> or <code class="docutils literal notranslate"><span class="pre">R2</span></code>), and once you’ve confirmed that, think about why you’re not reading something different when the button is pressed.</p></li>
+<li><p>Take a look at the schematic. You’ll notice that the button merely connects the pin to ground when pressed, and when released the pin isn’t actually connected to anything! This is called “floating”, and if you try to read the value of a floating pin you will get a random value that depends on things like electromagnetic interference and the specific internals of the PIC. To fix this, we would typically add a pull-up resistor between the pin and +3V3. As it turns out, I didn’t need to include one on this board because the PIC has its own internal pull-ups that we can enable! Unfortunately the only info on the internal pull-ups is a brief mention in the first page and the corresponding register definition! Go ahead and give enabling the pull-up a try, remember to look at the bit description and notes in the register definition. If you’ve done it correctly you should now see the pin go to +3V3 when the button is released.</p></li>
+<li><p>So now we’ve fixed the “hardware” issue (which was really still a software issue), but why is it still not working? For this, I point you to the last paragraph in section 11.0 and all of section 11.3.3. For some godforsaken reason the PIC designers thought it would be a good idea for <em>ANSEL to be enabled by default</em>, and you just read about what that does. If your code does not work after fixing this last issue, call someone over to give you a hand.</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="clang-format-tidy.html" class="btn btn-neutral float-left" title="Setup clang-format and clang-tidy" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="stm32-freertos.html" class="btn btn-neutral float-right" title="STM32 + FreeRTOS Tutorial" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
