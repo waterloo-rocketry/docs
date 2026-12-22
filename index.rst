@@ -35,11 +35,6 @@ Waterloo Rocketry Documentation Site
    electrical-gse/daq/index.rst
    electrical-gse/auto-antenna-tower/index.rst
 
-.. toctree::
-   :maxdepth: 2
-   :caption: Firmware Libraries
-
-   firmware-library/rocketlib/index.rst
 
 .. toctree::
    :maxdepth: 2
