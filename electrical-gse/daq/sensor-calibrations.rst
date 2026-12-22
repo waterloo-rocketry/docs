@@ -323,10 +323,10 @@ Temperature Sensors
      - SINGLE
      - 10
    * - K-type thermocouple, connected directly
-     - 41 µV/C, cold junction estimated at 23 C
-     - ``LinearCalibration(1 / (41 / 1000 / 1000), 0.0009 / (41 / 1000 / 1000), "C")``
+     - 41 µV/C, let CJC_TEMP be the reading from CJC sensor
+     - ``LinearCalibration(1 / (41 / 1000 / 1000), CJC_TEMP, "C")``
      - 24390.2
-     - 21.9512
+     - CJC_TEMP
      - C
      - DIFFERENTIAL
      - 0.1
@@ -338,6 +338,19 @@ Temperature Sensors
      - C
      - SINGLE
      - 10
+   * - LM34CAZ cold junction compensation (CJC) sensor
+     - 10 µV/F, 0-300 F (converted to C in this config). 
+     - ``LinearCalibration(5/9*1/(10/1000), -17.7778, "C")``
+     - 55.5556
+     - -17.7778
+     - C
+     - SINGLE
+     - 10
+
+.. note::
+
+    The cold junction of a K-type thermocouple is the screw terminal on the LabJack mux it is connected to. 
+    The CJC sensor sits on one of the muxes and measures the cold junction temperature, which is the offset in the LinearCalibration.
 
 Spidey Sense R3 channels had these per-channel offsets in the example configuration. Each offset is ``-100 + (23.4 - X)``, where X is a value recorded for that channel:
 
