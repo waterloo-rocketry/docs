@@ -1,0 +1,328 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git Basics &mdash; Waterloo Rocketry Documentation  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ea3174ff" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Git Common Commands" href="git-command.html" />
+    <link rel="prev" title="Git Tutorial" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Waterloo Rocketry Documentation
+              <img src="../../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Standards &amp; Tutorials</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Git Tutorial</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Git Basics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#introduction-to-git">Introduction to Git</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#installing-git">Installing Git</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#github-repository">Github Repository</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#clone-onboarding-repository">Clone Onboarding Repository</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="git-command.html">Git Common Commands</a></li>
+<li class="toctree-l2"><a class="reference internal" href="git-best-practices.html">Git Best Practices</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../electrical/index.html">Electrical Standards &amp; Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../firmware/index.html">Firmware Standards &amp; Tutorials</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Avionics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/integration/index.html">Avionics Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/rocketcan/index.html">RocketCAN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/camera-logger-board/index.html">Camera &amp; Logger Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/gps-board/index.html">GPS Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/live-telemetry/index.html">Live Telemetry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/remote-arming/index.html">Remote Arming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/injector-sensor-hub/index.html">Injector Sensor Hub</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/rocket-power-board/index.html">Rocket Power Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/srad-altimeter/index.html">SRAD Altimeter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/usb-debug/index.html">USB Debug</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Electrical GSE and Mission Control</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/rlcs-v3/index.html">Remote Launch Control System (RLCS) V3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/rlcs-v4/index.html">Remote Launch Control System (RLCS) V4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/daq/index.html">Data Acquisition System (DAQ)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/auto-antenna-tower/index.html">Automated Antenna Tower</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Firmware Libraries</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../firmware-library/rocketlib/index.html">rocketlib</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Controls</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../controls/canards-firmware/index.html">Canards Firmware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../controls/canards-electrical/index.html">Canards Electrical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../controls/canards-mechanical/index.html">Canards Mechanical</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Software</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../software/minerva/index.html">Minerva Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../software/omnibus/index.html">Omnibus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../software/parsley/index.html">Parsley</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Recovery</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../recovery/brb/index.html">BigRedBee GPS Tracker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recovery/st-pats/index.html">ST PATS</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Infrastructure</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../infrastructure/equipments.html">Equipments</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Templates</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../templates/template-board/index.html">TEMPLATE board</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Waterloo Rocketry Documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Git Tutorial</a></li>
+      <li class="breadcrumb-item active">Git Basics</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/waterloo-rocketry/docs/blob/main/standards-tutorials/git-tutorial/git-basics.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="git-basics">
+<h1>Git Basics<a class="headerlink" href="#git-basics" title="Link to this heading"></a></h1>
+<p><strong>Note: Git is not Github, they are two different things.</strong></p>
+<p>Git is a distributed version control system, but Github is a web-based platform
+based on Git to host our codebase.</p>
+<section id="introduction-to-git">
+<h2>Introduction to Git<a class="headerlink" href="#introduction-to-git" title="Link to this heading"></a></h2>
+<p>Git is a distributed version control system that allows you to track changes in
+our codebase. It is a powerful tool that can people to work together on the same
+codebase without stepping on each other’s toes.</p>
+<p>There are three main areas where you will interact with Git:</p>
+<ol class="arabic simple">
+<li><p><strong>Your local repository</strong> - This is where you will make changes to the codebase.</p></li>
+</ol>
+<ol class="arabic simple" start="3">
+<li><p><strong>The staging area</strong> - This is where you will prepare your changes to be committed.</p></li>
+</ol>
+<ol class="arabic simple" start="2">
+<li><p><strong>The remote repository</strong> - This is where the codebase is stored and where you will push your changes.</p></li>
+</ol>
+digraph git_flow {
+     rankdir=LR;
+     node [shape=rectangle];
+     Local_Repository -&gt; Staging_Area -&gt; Remote_Repository;
+}<p>Sometimes you need to collaborate with others on the same codebase. In this case,
+we will introduce the concept of branches. A branch is a separate line of development
+that allows you to work on a feature without affecting the main codebase. Once you
+are done with your feature and reviewed by peer developers, you can merge your branch
+back into the main codebase. This is called a <strong>pull request (PR)</strong>.</p>
+digraph git_flow {
+    rankdir=LR;
+    node [shape=circle, style=filled, fontcolor=white, width=0.5, fixedsize=true];
+
+    // Define nodes for the develop branch (yellow)
+    Develop1 [label=&quot;&quot;, color=&quot;#FFD700&quot;];
+    Develop2 [label=&quot;&quot;, color=&quot;#FFD700&quot;];
+    Develop3 [label=&quot;&quot;, color=&quot;#FFD700&quot;];
+
+    // Define nodes for the feature branch (pink)
+    Feature1 [label=&quot;&quot;, color=&quot;#FF69B4&quot;];
+    Feature2 [label=&quot;&quot;, color=&quot;#FF69B4&quot;];
+    Feature3 [label=&quot;&quot;, color=&quot;#FF69B4&quot;];
+
+    // Labels for branches without background
+    FeatureLabel [shape=plaintext, label=&quot;Feature&quot;, fontcolor=&quot;#FF69B4&quot;];
+    DevelopLabel [shape=plaintext, label=&quot;Develop&quot;, fontcolor=&quot;#FFD700&quot;];
+
+    // Arrange labels at the top and align nodes in the same rank
+    {rank=same; FeatureLabel -&gt; Feature1 [style=invis]}
+    {rank=same; DevelopLabel -&gt; Develop1 [style=invis]}
+    {rank=same; Feature1 -&gt; Feature2 -&gt; Feature3}
+    {rank=same; Develop1 -&gt; Develop2 -&gt; Develop3}
+
+    // Connect nodes to show the commit flow
+    edge [style=solid, color=black];
+    Develop1 -&gt; Feature1 [arrowhead=normal];
+    Feature3 -&gt; Develop2 [arrowhead=normal];
+}<p>That’s it! You now have a basic understanding of Git and how to use it to work
+on a codebase.</p>
+</section>
+<section id="installing-git">
+<h2>Installing Git<a class="headerlink" href="#installing-git" title="Link to this heading"></a></h2>
+<p>To get started with Git, you will need to install Git on your machine.</p>
+<ul class="simple">
+<li><dl class="simple">
+<dt>Windows users</dt><dd><ol class="arabic simple">
+<li><p>You can download Git from the <a class="reference external" href="https://git-scm.com/downloads/win">official Git website</a>.</p></li>
+<li><p>Run the installer and follow the instructions.</p></li>
+<li><p>Once installed, you can open Git Bash to start using Git.</p></li>
+<li><dl class="simple">
+<dt>You can verify that Git is installed by running:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">--version</span></code></p>
+</dd>
+</dl>
+</li>
+</ol>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Mac users</dt><dd><ol class="arabic simple">
+<li><p>Run the following command in your terminal:
+<code class="docutils literal notranslate"><span class="pre">xcode-select</span> <span class="pre">--install</span></code></p></li>
+<li><p>xcode-select will prompt you to install the command line developer tools. Click “Install”.</p></li>
+<li><dl class="simple">
+<dt>Command line developer tools include Git. You can verify this by running:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">--version</span></code></p>
+</dd>
+</dl>
+</li>
+</ol>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Linux users</dt><dd><ol class="arabic simple">
+<li><p>Run the following command in your terminal:
+<code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">apt-get</span> <span class="pre">install</span> <span class="pre">git</span></code></p></li>
+<li><dl class="simple">
+<dt>You can verify that Git is installed by running:</dt><dd><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">--version</span></code></p>
+</dd>
+</dl>
+</li>
+</ol>
+</dd>
+</dl>
+</li>
+</ul>
+<p>Once you have Git installed, you need to configure your Git username and email.
+This is important because every Git commit will use this information to identify
+you as the author of the commit.</p>
+<p>To configure your Git username and email, run the following commands:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.name<span class="w"> </span><span class="s2">"Your Name"</span>
+git<span class="w"> </span>config<span class="w"> </span>--global<span class="w"> </span>user.email<span class="w"> </span><span class="s2">"</span>
+</pre></div>
+</div>
+<p>Now you are ready to start using Git!</p>
+</section>
+<section id="github-repository">
+<h2>Github Repository<a class="headerlink" href="#github-repository" title="Link to this heading"></a></h2>
+<p>We use Github to host our codebase. Github is a web-based platform that allows
+you to store and manage your codebase. It also provides tools for collaboration
+such as pull requests, issues, and project boards.</p>
+<p>To connect your local repository to the remote repository on Github, you will
+need to create a Github account and get upload your public SSH key to Github.</p>
+<p>To create a Github account, go to the <a class="reference external" href="https://github.com">Github website</a> and
+follow the instructions to create an account.</p>
+<p>SSH Key is a secure way to connect to Github without having to enter your
+username and password every time. To generate an SSH key, run the following
+command in your terminal:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>rsa<span class="w"> </span>-b<span class="w"> </span><span class="m">4096</span><span class="w"> </span>-C<span class="w"> </span><span class="s2">"github-verify-ssh"</span>
+</pre></div>
+</div>
+<p>This command will generate an SSH key pair. You will be prompted to enter a
+passphrase. You can leave it blank if you don’t want to enter a passphrase.</p>
+<p>Once the SSH key is generated, you can add it to your SSH agent by running:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">eval</span><span class="w"> </span><span class="s2">"</span><span class="k">$(</span>ssh-agent<span class="w"> </span>-s<span class="k">)</span><span class="s2">"</span>
+ssh-add<span class="w"> </span>~/.ssh/id_rsa
+</pre></div>
+</div>
+<p>Now you can copy the public SSH key to your clipboard by running:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>~/.ssh/id_rsa.pub<span class="w"> </span><span class="p">|</span><span class="w"> </span>pbcopy
+</pre></div>
+</div>
+<p>Now you can add the SSH key to your Github account. Go to your Github account
+settings, click on “SSH and GPG keys”, and click on “New SSH key”. Paste the
+public SSH key into the text box and click “Add SSH key”.</p>
+<p>Now you are ready to connect your local repository to the remote repository on
+Github.</p>
+</section>
+<section id="clone-onboarding-repository">
+<h2>Clone Onboarding Repository<a class="headerlink" href="#clone-onboarding-repository" title="Link to this heading"></a></h2>
+<p>Run the following command to clone the onboarding repository:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/waterloo-rocketry/software-onboarding.git
+</pre></div>
+</div>
+<p>Read the README.md file in the repository to get started with the onboarding process.</p>
+<p>Congratulations! You have enough knowledge to get started with Git and Github. To check
+out Git Commands, go to the next page.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Git Tutorial" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="git-command.html" class="btn btn-neutral float-right" title="Git Common Commands" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

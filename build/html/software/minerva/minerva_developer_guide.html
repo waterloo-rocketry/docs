@@ -1,0 +1,469 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minerva Developer Guide &mdash; Waterloo Rocketry Documentation  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ea3174ff" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Omnibus" href="../omnibus/index.html" />
+    <link rel="prev" title="Minerva Slackbot User Guide" href="minerva_user_guide.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Waterloo Rocketry Documentation
+              <img src="../../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Standards &amp; Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../standards-tutorials/git-tutorial/index.html">Git Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../standards-tutorials/electrical/index.html">Electrical Standards &amp; Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../standards-tutorials/firmware/index.html">Firmware Standards &amp; Tutorials</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Avionics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/integration/index.html">Avionics Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/rocketcan/index.html">RocketCAN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/camera-logger-board/index.html">Camera &amp; Logger Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/gps-board/index.html">GPS Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/live-telemetry/index.html">Live Telemetry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/remote-arming/index.html">Remote Arming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/injector-sensor-hub/index.html">Injector Sensor Hub</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/rocket-power-board/index.html">Rocket Power Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/srad-altimeter/index.html">SRAD Altimeter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/usb-debug/index.html">USB Debug</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Electrical GSE and Mission Control</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/rlcs-v3/index.html">Remote Launch Control System (RLCS) V3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/rlcs-v4/index.html">Remote Launch Control System (RLCS) V4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/daq/index.html">Data Acquisition System (DAQ)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/auto-antenna-tower/index.html">Automated Antenna Tower</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Firmware Libraries</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../firmware-library/rocketlib/index.html">rocketlib</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Controls</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../controls/canards-firmware/index.html">Canards Firmware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../controls/canards-electrical/index.html">Canards Electrical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../controls/canards-mechanical/index.html">Canards Mechanical</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Software</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Minerva Documentation</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="minerva_user_guide.html">Minerva Slackbot User Guide</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Minerva Developer Guide</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#getting-access">1. Getting Access</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#development-slack-workspace">Development Slack Workspace</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#development-google-calendar">Development Google Calendar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#oracle-cloud-instance">Oracle Cloud Instance</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#slack-apps">Slack Apps</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#optional-development-google-account">Optional Development Google Account</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#local-setup">2. Local Setup</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#deployment-workflow">3. Deployment Workflow</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#overview">Overview</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#local-testing">Local Testing</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#deploy-to-development">Deploy to Development</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#deploy-to-production">Deploy to Production</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#viewing-logs">Viewing Logs</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#google-credentials">4. Google Credentials</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#calendar">Calendar</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#google-meet">Google Meet</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#how-minerva-picks-a-meeting-link">How Minerva picks a meeting link</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#enabling-on-an-environment">Enabling on an Environment</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#environment-variables">5. Environment Variables</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#ssh-quick-commands">6. SSH Quick Commands</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#onboarding-checklist">7. Onboarding Checklist</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../omnibus/index.html">Omnibus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../parsley/index.html">Parsley</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Recovery</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../recovery/brb/index.html">BigRedBee GPS Tracker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recovery/st-pats/index.html">ST PATS</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Infrastructure</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../infrastructure/equipments.html">Equipments</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Templates</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../templates/template-board/index.html">TEMPLATE board</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Waterloo Rocketry Documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Minerva Documentation</a></li>
+      <li class="breadcrumb-item active">Minerva Developer Guide</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/waterloo-rocketry/docs/blob/main/software/minerva/minerva_developer_guide.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="minerva-developer-guide">
+<h1>Minerva Developer Guide<a class="headerlink" href="#minerva-developer-guide" title="Link to this heading"></a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This guide is based on the original Minerva documentation in Google Docs:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.google.com/document/d/1vz9b3J8ghjsyqJtUuTTT1KHH7F9GhhCrGC5Nmy-X3rQ">Minerva Developer Reference</a></p></li>
+<li><p><a class="reference external" href="https://docs.google.com/document/d/1otYHtmFHzkN8g7089EGQpxi9-7C_iKFhDt2L2tuwxHs">Developer Onboarding</a></p></li>
+</ul>
+</div>
+<p>This document is for <strong>developers</strong> who want to hack on the <em>minerva‑rewrite</em> Slackbot.  It combines the <em>Developer Onboarding</em> and <em>Developer Reference</em> PDFs.</p>
+<nav class="contents local" id="table-of-contents">
+<p class="topic-title">Table of Contents</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="#getting-access" id="id2">1. Getting Access</a></p>
+<ul>
+<li><p><a class="reference internal" href="#development-slack-workspace" id="id3">Development Slack Workspace</a></p></li>
+<li><p><a class="reference internal" href="#development-google-calendar" id="id4">Development Google Calendar</a></p></li>
+<li><p><a class="reference internal" href="#oracle-cloud-instance" id="id5">Oracle Cloud Instance</a></p></li>
+<li><p><a class="reference internal" href="#slack-apps" id="id6">Slack Apps</a></p></li>
+<li><p><a class="reference internal" href="#optional-development-google-account" id="id7">Optional Development Google Account</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#local-setup" id="id8">2. Local Setup</a></p></li>
+<li><p><a class="reference internal" href="#deployment-workflow" id="id9">3. Deployment Workflow</a></p>
+<ul>
+<li><p><a class="reference internal" href="#overview" id="id10">Overview</a></p></li>
+<li><p><a class="reference internal" href="#local-testing" id="id11">Local Testing</a></p></li>
+<li><p><a class="reference internal" href="#deploy-to-development" id="id12">Deploy to Development</a></p></li>
+<li><p><a class="reference internal" href="#deploy-to-production" id="id13">Deploy to Production</a></p></li>
+<li><p><a class="reference internal" href="#viewing-logs" id="id14">Viewing Logs</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#google-credentials" id="id15">4. Google Credentials</a></p>
+<ul>
+<li><p><a class="reference internal" href="#calendar" id="id16">Calendar</a></p></li>
+<li><p><a class="reference internal" href="#google-meet" id="id17">Google Meet</a></p></li>
+<li><p><a class="reference internal" href="#how-minerva-picks-a-meeting-link" id="id18">How Minerva picks a meeting link</a></p></li>
+<li><p><a class="reference internal" href="#enabling-on-an-environment" id="id19">Enabling on an Environment</a></p></li>
+</ul>
+</li>
+<li><p><a class="reference internal" href="#environment-variables" id="id20">5. Environment Variables</a></p></li>
+<li><p><a class="reference internal" href="#ssh-quick-commands" id="id21">6. SSH Quick Commands</a></p></li>
+<li><p><a class="reference internal" href="#onboarding-checklist" id="id22">7. Onboarding Checklist</a></p></li>
+</ul>
+</nav>
+<section id="getting-access">
+<h2><a class="toc-backref" href="#id2" role="doc-backlink">1. Getting Access</a><a class="headerlink" href="#getting-access" title="Link to this heading"></a></h2>
+<section id="development-slack-workspace">
+<h3><a class="toc-backref" href="#id3" role="doc-backlink">Development Slack Workspace</a><a class="headerlink" href="#development-slack-workspace" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>URL : <code class="docutils literal notranslate"><span class="pre">https://waterloorocketrydev.slack.com</span></code></p></li>
+<li><p>Join via the <em>Development Slack Invite</em> pinned in <strong>#software</strong> or by DMing a contributor.</p></li>
+<li><p>Messages older than <strong>90 days</strong> disappear due to free tier.</p></li>
+</ul>
+</section>
+<section id="development-google-calendar">
+<h3><a class="toc-backref" href="#id4" role="doc-backlink">Development Google Calendar</a><a class="headerlink" href="#development-google-calendar" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Owned by the <code class="docutils literal notranslate"><span class="pre">admin&#64;waterloorocketry.com</span></code> account.</p></li>
+<li><p>Calendar ID: <code class="docutils literal notranslate"><span class="pre">c_a0ec0e76a890088581ccd7b50dcb7dfae1cdbaad1d9c79d50782ca7f5e05aeb6&#64;group.calendar.google.com</span></code>.
+Set it as <code class="docutils literal notranslate"><span class="pre">MINERVA_GOOGLE_CALENDAR_ID</span></code> (see <a class="reference internal" href="#minerva-google-credentials"><span class="std std-ref">4. Google Credentials</span></a>).</p></li>
+<li><p>Request <em>“Make changes to events”</em> permission from the Software Lead.</p></li>
+</ul>
+</section>
+<section id="oracle-cloud-instance">
+<h3><a class="toc-backref" href="#id5" role="doc-backlink">Oracle Cloud Instance</a><a class="headerlink" href="#oracle-cloud-instance" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Shape <strong>VM.Standard.A1.Flex</strong> - 4 vCPU, 24 GiB RAM .</p></li>
+<li><p>Public IP: <code class="docutils literal notranslate"><span class="pre">129.153.48.52</span></code>.</p></li>
+<li><p>Runs two <strong>PM2</strong> apps: <code class="docutils literal notranslate"><span class="pre">minerva</span></code> (prod) and <code class="docutils literal notranslate"><span class="pre">minerva-dev</span></code> (dev).</p></li>
+<li><p>To grant access, add the developer’s SSH public key to <code class="docutils literal notranslate"><span class="pre">~/.ssh/authorized_keys</span></code>.</p></li>
+</ul>
+</section>
+<section id="slack-apps">
+<h3><a class="toc-backref" href="#id6" role="doc-backlink">Slack Apps</a><a class="headerlink" href="#slack-apps" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>minerva</strong> - production, <strong>minerva-dev</strong> - development.</p></li>
+<li><p>Add collaborators via <em>Settings → Collaborators</em>; production access only for trusted devs.</p></li>
+</ul>
+</section>
+<section id="optional-development-google-account">
+<h3><a class="toc-backref" href="#id7" role="doc-backlink">Optional Development Google Account</a><a class="headerlink" href="#optional-development-google-account" title="Link to this heading"></a></h3>
+<p>Credentials for <code class="docutils literal notranslate"><span class="pre">uwaterloo.rocketry.dev&#64;gmail.com</span></code> are available in <strong>#accounts</strong> (ask lead).</p>
+</section>
+</section>
+<section id="local-setup">
+<h2><a class="toc-backref" href="#id8" role="doc-backlink">2. Local Setup</a><a class="headerlink" href="#local-setup" title="Link to this heading"></a></h2>
+<p>Clone and bootstrap :</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">github</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">waterloo</span><span class="o">-</span><span class="n">rocketry</span><span class="o">/</span><span class="n">minerva</span><span class="o">-</span><span class="n">rewrite</span>
+<span class="n">cd</span> <span class="n">minerva</span><span class="o">-</span><span class="n">rewrite</span>
+<span class="c1"># Install Node ≥ 18 LTS and Yarn or pnpm</span>
+<span class="n">cp</span> <span class="o">.</span><span class="n">env</span><span class="o">.</span><span class="n">example</span> <span class="o">.</span><span class="n">env</span>  <span class="c1"># fill with dev secrets (see below)</span>
+<span class="n">yarn</span> <span class="n">install</span>
+<span class="n">yarn</span> <span class="n">start</span>            <span class="c1"># run locally</span>
+</pre></div>
+</div>
+</section>
+<section id="deployment-workflow">
+<h2><a class="toc-backref" href="#id9" role="doc-backlink">3. Deployment Workflow</a><a class="headerlink" href="#deployment-workflow" title="Link to this heading"></a></h2>
+<section id="overview">
+<h3><a class="toc-backref" href="#id10" role="doc-backlink">Overview</a><a class="headerlink" href="#overview" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>GitHub Actions builds → SSHes into Oracle VM → swaps artefact.</p></li>
+<li><p>Branch <strong>development</strong> → auto-deploys to dev workspace.</p></li>
+<li><p>Branch <strong>main</strong> → auto-deploys to production after PR merge.</p></li>
+</ul>
+</section>
+<section id="local-testing">
+<h3><a class="toc-backref" href="#id11" role="doc-backlink">Local Testing</a><a class="headerlink" href="#local-testing" title="Link to this heading"></a></h3>
+<p>Run <code class="docutils literal notranslate"><span class="pre">yarn</span> <span class="pre">start</span></code> locally.  Avoid port clashes with the dev bot in Oracle Cloud; ensure your local <code class="docutils literal notranslate"><span class="pre">.env</span></code> uses dev tokens.</p>
+</section>
+<section id="deploy-to-development">
+<h3><a class="toc-backref" href="#id12" role="doc-backlink">Deploy to Development</a><a class="headerlink" href="#deploy-to-development" title="Link to this heading"></a></h3>
+<p>Force-push to <strong>development</strong> <em>or</em> execute:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">yarn</span> <span class="n">deploy</span><span class="o">-</span><span class="n">dev</span>
+</pre></div>
+</div>
+</section>
+<section id="deploy-to-production">
+<h3><a class="toc-backref" href="#id13" role="doc-backlink">Deploy to Production</a><a class="headerlink" href="#deploy-to-production" title="Link to this heading"></a></h3>
+<p>Merge PR → Actions run tests → deployment to prod Slack.</p>
+</section>
+<section id="viewing-logs">
+<h3><a class="toc-backref" href="#id14" role="doc-backlink">Viewing Logs</a><a class="headerlink" href="#viewing-logs" title="Link to this heading"></a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ssh</span> <span class="n">ubuntu</span><span class="o">@</span><span class="mf">129.153.48.52</span>
+<span class="n">pm2</span> <span class="nb">list</span>
+<span class="n">pm2</span> <span class="n">logs</span> <span class="n">minerva</span>        <span class="c1"># production</span>
+<span class="n">pm2</span> <span class="n">logs</span> <span class="n">minerva</span><span class="o">-</span><span class="n">dev</span>    <span class="c1"># development</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="google-credentials">
+<span id="minerva-google-credentials"></span><h2><a class="toc-backref" href="#id15" role="doc-backlink">4. Google Credentials</a><a class="headerlink" href="#google-credentials" title="Link to this heading"></a></h2>
+<p>Minerva uses Google for two jobs: it reads and edits calendar events, and it creates Google Meet links.
+Each job has its own credential. Both come from one Google Cloud service account and its JSON key.</p>
+<section id="calendar">
+<h3><a class="toc-backref" href="#id16" role="doc-backlink">Calendar</a><a class="headerlink" href="#calendar" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>If <code class="docutils literal notranslate"><span class="pre">MINERVA_GOOGLE_SERVICE_ACCOUNT</span></code> is set, the service account accesses the calendar <strong>as itself</strong>.
+It does not use domain-wide delegation, so a leaked key cannot act as a team member.</p></li>
+<li><p>The scope is <code class="docutils literal notranslate"><span class="pre">calendar.events</span></code>. Minerva needs to edit events because it saves its own Meet link on them.</p></li>
+<li><p>Share the calendar with the service account’s email and give it <em>“Make changes to events”</em>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MINERVA_GOOGLE_CALENDAR_ID</span></code> is required with a service account. A service account’s <code class="docutils literal notranslate"><span class="pre">primary</span></code>
+calendar is its own empty calendar, so Minerva stops at startup if the ID is missing.</p></li>
+<li><p>If <code class="docutils literal notranslate"><span class="pre">MINERVA_GOOGLE_SERVICE_ACCOUNT</span></code> is unset or empty, Minerva uses the OAuth refresh token
+(<code class="docutils literal notranslate"><span class="pre">GOOGLE_ACCOUNT_*</span></code>) as before, and the calendar ID defaults to <code class="docutils literal notranslate"><span class="pre">primary</span></code>.</p></li>
+</ul>
+</section>
+<section id="google-meet">
+<h3><a class="toc-backref" href="#id17" role="doc-backlink">Google Meet</a><a class="headerlink" href="#google-meet" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Google Meet accepts only user credentials. The service account therefore acts as the Workspace user in
+<code class="docutils literal notranslate"><span class="pre">MINERVA_GOOGLE_IMPERSONATED_USER</span></code> through <strong>domain-wide delegation</strong>. That user owns the meetings.</p></li>
+<li><p>The only delegated scope is <code class="docutils literal notranslate"><span class="pre">meetings.space.created</span></code>. Add it to the service account’s grant in the
+Google Workspace admin console (<em>Security → API controls → Domain-wide delegation</em>).</p></li>
+<li><p>Set both <code class="docutils literal notranslate"><span class="pre">MINERVA_GOOGLE_SERVICE_ACCOUNT</span></code> and <code class="docutils literal notranslate"><span class="pre">MINERVA_GOOGLE_IMPERSONATED_USER</span></code>, or neither.
+If only one is set, Minerva stops at startup. If neither is set, Minerva does not create Meet links and
+uses the generated <code class="docutils literal notranslate"><span class="pre">meet.waterloorocketry.com</span></code> link instead.</p></li>
+<li><p>Meetings are created with open access, so anyone with the link can join without knocking.
+Workspace admin settings can still restrict this.</p></li>
+<li><p>Minerva calls the Meet REST API directly because the installed <code class="docutils literal notranslate"><span class="pre">googleapis</span></code> version has no Meet client.
+Moving to the typed client needs Node 22 or newer on CI and the servers.</p></li>
+</ul>
+</section>
+<section id="how-minerva-picks-a-meeting-link">
+<h3><a class="toc-backref" href="#id18" role="doc-backlink">How Minerva picks a meeting link</a><a class="headerlink" href="#how-minerva-picks-a-meeting-link" title="Link to this heading"></a></h3>
+<p>For each reminder, Minerva uses the first link it finds:</p>
+<ol class="arabic simple">
+<li><p>The link on line 2 of the event description.</p></li>
+<li><p>The video link in Google Calendar’s conference field (for example, a Meet or Zoom link added in Calendar).</p></li>
+<li><p>The Meet link Minerva saved on the event earlier.</p></li>
+</ol>
+<p>If none exists and Meet is configured, Minerva creates a Meet link and saves it in a <strong>private extended
+property</strong> (<code class="docutils literal notranslate"><span class="pre">minervaMeetingLink</span></code>) on the event, then sends it. Saving it first means every reminder for that
+event sends the same link. Minerva does not edit the description and does not email attendees
+(<code class="docutils literal notranslate"><span class="pre">sendUpdates:</span> <span class="pre">none</span></code>). Some other rules apply:</p>
+<ul class="simple">
+<li><p>Minerva checks again on every reminder, so a link that a person adds later replaces Minerva’s link.</p></li>
+<li><p>Cancelled events never get a new link, but they keep an existing one.</p></li>
+<li><p>If Minerva cannot create or save a link, it sends the reminder without a link and logs the error in
+<strong>#minerva-log</strong>.</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">location</span></code> field is never used as a meeting link.</p></li>
+</ul>
+</section>
+<section id="enabling-on-an-environment">
+<h3><a class="toc-backref" href="#id19" role="doc-backlink">Enabling on an Environment</a><a class="headerlink" href="#enabling-on-an-environment" title="Link to this heading"></a></h3>
+<ol class="arabic simple">
+<li><p>Share the environment’s calendar with the service account’s email, with <em>“Make changes to events”</em>.</p></li>
+<li><p>In the GitHub environment (<code class="docutils literal notranslate"><span class="pre">development</span></code> or <code class="docutils literal notranslate"><span class="pre">production</span></code>), add the secret
+<code class="docutils literal notranslate"><span class="pre">MINERVA_GOOGLE_SERVICE_ACCOUNT</span></code> as the minified, single-line JSON key. Add the variables
+<code class="docutils literal notranslate"><span class="pre">MINERVA_GOOGLE_CALENDAR_ID</span></code> and <code class="docutils literal notranslate"><span class="pre">MINERVA_GOOGLE_IMPERSONATED_USER</span></code>.</p></li>
+<li><p>Make sure the domain-wide delegation grant includes <code class="docutils literal notranslate"><span class="pre">meetings.space.created</span></code>.</p></li>
+</ol>
+<p>The deploy workflows write the key to <code class="docutils literal notranslate"><span class="pre">.env</span></code> with <code class="docutils literal notranslate"><span class="pre">printf</span></code> inside single quotes. This stops the shell and
+dotenv from changing the quotes, <code class="docutils literal notranslate"><span class="pre">#</span></code> and <code class="docutils literal notranslate"><span class="pre">\n</span></code> characters in the JSON. Use single quotes in a local <code class="docutils literal notranslate"><span class="pre">.env</span></code>
+too. Error messages never include the key.</p>
+</section>
+</section>
+<section id="environment-variables">
+<h2><a class="toc-backref" href="#id20" role="doc-backlink">5. Environment Variables</a><a class="headerlink" href="#environment-variables" title="Link to this heading"></a></h2>
+<p>Both dev and prod use these variables.</p>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-text">Environment Variables</span><a class="headerlink" href="#id1" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Variable</p></th>
+<th class="head"><p>Where to Get / Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MINERVA_GOOGLE_SERVICE_ACCOUNT</span></code></p></td>
+<td><p>JSON key of the Google Cloud service account, as one line in single quotes. GitHub secret.
+Optional; see <a class="reference internal" href="#minerva-google-credentials"><span class="std std-ref">4. Google Credentials</span></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">MINERVA_GOOGLE_CALENDAR_ID</span></code></p></td>
+<td><p>The calendar to read. Required when <code class="docutils literal notranslate"><span class="pre">MINERVA_GOOGLE_SERVICE_ACCOUNT</span></code> is set. GitHub variable.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">MINERVA_GOOGLE_IMPERSONATED_USER</span></code></p></td>
+<td><p>The Workspace user that owns the Meet links, for example <code class="docutils literal notranslate"><span class="pre">admin&#64;waterloorocketry.com</span></code>.
+Set it together with <code class="docutils literal notranslate"><span class="pre">MINERVA_GOOGLE_SERVICE_ACCOUNT</span></code> to enable Meet links. GitHub variable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GOOGLE_ACCOUNT_CLIENT</span></code>
+<code class="docutils literal notranslate"><span class="pre">GOOGLE_ACCOUNT_SECRET</span></code></p></td>
+<td><p>Used only when <code class="docutils literal notranslate"><span class="pre">MINERVA_GOOGLE_SERVICE_ACCOUNT</span></code> is unset.
+Google Cloud Console → <em>Credentials</em> of
+• Production: <em>waterloorocketry-minerva</em> project.
+• Dev: <em>rocketry-minerva</em> project.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GOOGLE_ACCOUNT_TOKEN</span></code></p></td>
+<td><p>Generate new refresh token via Google OAuth
+Playground; scope <code class="docutils literal notranslate"><span class="pre">calendar.events</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GOOGLE_ACCOUNT_OAUTH_REDIRECT</span></code></p></td>
+<td><p>Typically <code class="docutils literal notranslate"><span class="pre">https://developers.google.com/oauthplayground/</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SLACK_APP_TOKEN</span></code>
+<code class="docutils literal notranslate"><span class="pre">SLACK_OAUTH_TOKEN</span></code>
+<code class="docutils literal notranslate"><span class="pre">SLACK_SIGNING_SECRET</span></code></p></td>
+<td><p>Slack API → <em>Basic Information → App-Level Tokens</em>
+Slack API → <em>OAuth &amp; Permissions</em>
+Slack API → <em>Basic Information → App Credentials</em></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">NODE_ENV</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">production</span></code> or <code class="docutils literal notranslate"><span class="pre">development</span></code> to toggle runtime
+settings .</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DEPLOY_COMMIT_SHA</span></code></p></td>
+<td><p>Auto-injected by GitHub Actions at deploy.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ssh-quick-commands">
+<h2><a class="toc-backref" href="#id21" role="doc-backlink">6. SSH Quick Commands</a><a class="headerlink" href="#ssh-quick-commands" title="Link to this heading"></a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># Restart dev bot safely</span>
+<span class="n">pm2</span> <span class="n">restart</span> <span class="n">minerva</span><span class="o">-</span><span class="n">dev</span>
+
+<span class="c1"># Tail last 200 lines</span>
+<span class="n">pm2</span> <span class="n">logs</span> <span class="n">minerva</span> <span class="o">--</span><span class="n">lines</span> <span class="mi">200</span>
+</pre></div>
+</div>
+</section>
+<section id="onboarding-checklist">
+<h2><a class="toc-backref" href="#id22" role="doc-backlink">7. Onboarding Checklist</a><a class="headerlink" href="#onboarding-checklist" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Add dev to Development Slack.</p></li>
+<li><p>Grant <em>Make changes to events</em> on Dev Calendar.</p></li>
+<li><p>Add their SSH key to Oracle VM.</p></li>
+<li><p>Provide <code class="docutils literal notranslate"><span class="pre">.env</span></code> dev secrets (DM or scp from server).</p></li>
+<li><p>(Optional) Add as collaborator to <strong>minerva-dev</strong> Slack App.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="minerva_user_guide.html" class="btn btn-neutral float-left" title="Minerva Slackbot User Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../omnibus/index.html" class="btn btn-neutral float-right" title="Omnibus" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

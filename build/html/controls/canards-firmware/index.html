@@ -1,0 +1,276 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canards Firmware &mdash; Waterloo Rocketry Documentation  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=ea3174ff" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Canards Firmware Development" href="development.html" />
+    <link rel="prev" title="How-To: Configure STM32 CAN for rocketlib" href="../../firmware-library/rocketlib/howto-configure-stm32-can.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            Waterloo Rocketry Documentation
+              <img src="../../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Standards &amp; Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../standards-tutorials/git-tutorial/index.html">Git Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../standards-tutorials/electrical/index.html">Electrical Standards &amp; Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../standards-tutorials/firmware/index.html">Firmware Standards &amp; Tutorials</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Avionics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/integration/index.html">Avionics Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/rocketcan/index.html">RocketCAN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/camera-logger-board/index.html">Camera &amp; Logger Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/gps-board/index.html">GPS Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/live-telemetry/index.html">Live Telemetry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/remote-arming/index.html">Remote Arming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/injector-sensor-hub/index.html">Injector Sensor Hub</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/rocket-power-board/index.html">Rocket Power Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/srad-altimeter/index.html">SRAD Altimeter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../avionics/usb-debug/index.html">USB Debug</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Electrical GSE and Mission Control</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/rlcs-v3/index.html">Remote Launch Control System (RLCS) V3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/rlcs-v4/index.html">Remote Launch Control System (RLCS) V4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/daq/index.html">Data Acquisition System (DAQ)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../electrical-gse/auto-antenna-tower/index.html">Automated Antenna Tower</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Firmware Libraries</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../firmware-library/rocketlib/index.html">rocketlib</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Controls</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Canards Firmware</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="development.html">Canards Firmware Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#prerequisite-corequisite-reading">Prerequisite / Corequisite Reading</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#useful-resources-for-developers">Useful resources for developers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#historical-context-canards-2025">Historical context (Canards 2025)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#background">Background</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#goals">Goals</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#scope">Scope</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#system-overview">System Overview</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#modules-and-layering">Modules and Layering</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#interfaces-and-interactions">Interfaces and Interactions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#data-flow">Data Flow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tasks-and-timing">Tasks and Timing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#dteg-design-test-evaluation-guide">DTEG (Design, Test &amp; Evaluation Guide)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#design-parameters">Design Parameters</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#data-collection">Data Collection</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../canards-electrical/index.html">Canards Electrical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../canards-mechanical/index.html">Canards Mechanical</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Software</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../software/minerva/index.html">Minerva Documentation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../software/omnibus/index.html">Omnibus</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../software/parsley/index.html">Parsley</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Recovery</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../recovery/brb/index.html">BigRedBee GPS Tracker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../recovery/st-pats/index.html">ST PATS</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Infrastructure</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../infrastructure/equipments.html">Equipments</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Templates</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../templates/template-board/index.html">TEMPLATE board</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">Waterloo Rocketry Documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Canards Firmware</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/waterloo-rocketry/docs/blob/main/controls/canards-firmware/index.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="canards-firmware">
+<h1>Canards Firmware<a class="headerlink" href="#canards-firmware" title="Link to this heading"></a></h1>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="development.html">Canards Firmware Development</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="development.html#lines-of-code-statistics">Lines of Code Statistics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="development.html#docstring-standards-for-embedded-c">Docstring Standards for Embedded C</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<section id="prerequisite-corequisite-reading">
+<h2>Prerequisite / Corequisite Reading<a class="headerlink" href="#prerequisite-corequisite-reading" title="Link to this heading"></a></h2>
+<p>This page collects the links referenced at the top of the design document.</p>
+<ul class="simple">
+<li><p>Project proposals: <a class="reference external" href="https://drive.google.com/drive/u/0/folders/19gl8aURkmgG0Qm3f0aXJBbHZXBfEQqw5">Controls</a></p></li>
+<li><p>Top-level controls requirements: <a class="reference external" href="https://docs.google.com/spreadsheets/d/1JLKeAksTf0xKj0QCYFTEEwu3voSvOGnbUyV6GcdOs_8/edit?usp=drive_link">2026 Controls Requirements</a></p></li>
+<li><p>Firmware requirements: <a class="reference external" href="https://docs.google.com/spreadsheets/d/1B3ySHuVDmd2GWt3BVV5CLqYwFB5VyxrsIBiqm5Tm4xc/edit?usp=drive_link">2026 Controls Firmware Requirements</a></p></li>
+<li><p>Architecture diagram: <a class="reference external" href="https://drive.google.com/file/d/1RLQA_6f2_7usm5ytfW0u7gmsRUmp29gt/view?usp=drive_link">Firmware architecture (draw.io)</a></p></li>
+</ul>
+<section id="useful-resources-for-developers">
+<h3>Useful resources for developers<a class="headerlink" href="#useful-resources-for-developers" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.google.com/document/d/1_ezajd09ty_aAKcIjkUv2QdzlUp1-3-NICnz4yqtmKI/edit#heading=h.cve18e50n4on">Firmware practical coding advice (processor board)</a></p></li>
+</ul>
+</section>
+<section id="historical-context-canards-2025">
+<h3>Historical context (Canards 2025)<a class="headerlink" href="#historical-context-canards-2025" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><a class="reference external" href="https://docs.google.com/document/d/1OokvdQ8c74xzt_znfmBUrUzJ5vtqvndMz0l9xxN98dY/edit">Processor Board Firmware Design (2025)</a></p></li>
+<li><p><a class="reference external" href="https://drive.google.com/drive/u/0/folders/1iuZNrTtR7TAryeRXcraWjmycB-5Mf-rT">2025 – Canards Drive</a></p></li>
+</ul>
+</section>
+</section>
+<section id="background">
+<h2>Background<a class="headerlink" href="#background" title="Link to this heading"></a></h2>
+<p>Canards 2025 worked decently considering it was our first time flying canards (see retrospective). Unfortunately, some quality was sacrificed just to make it work. With fewer new features in 2026, we can strengthen the foundation for future controls projects. The one major change is merging the two 2025 boards into a single board.</p>
+</section>
+<section id="goals">
+<h2>Goals<a class="headerlink" href="#goals" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>Iterate</strong> on the 2025 project to implement the new features required to make the Canard board work (peripheral control, controller, and estimator implementations).</p></li>
+<li><p><strong>Improve development processes</strong> (clearer requirements and FMEA usage, easier unit testing, etc.).</p></li>
+<li><p><strong>Improve modules</strong> from last year where possible (e.g., timing optimization).</p></li>
+</ol>
+</section>
+<section id="scope">
+<h2>Scope<a class="headerlink" href="#scope" title="Link to this heading"></a></h2>
+<p>Covers all firmware that runs on the Canard board. Testing procedures are out of scope (though testable interfaces are in scope). Algorithm design for controller/estimator is separate; this document focuses on the embedded C implementation.</p>
+</section>
+<section id="system-overview">
+<h2>System Overview<a class="headerlink" href="#system-overview" title="Link to this heading"></a></h2>
+<p>The firmware runs on FreeRTOS. In this design, a <em>task</em> refers to a FreeRTOS task.</p>
+<section id="modules-and-layering">
+<h3>Modules and Layering<a class="headerlink" href="#modules-and-layering" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>High-level architecture: <a class="reference external" href="https://drive.google.com/file/d/1RLQA_6f2_7usm5ytfW0u7gmsRUmp29gt/view?usp=drivesdk">draw.io diagram</a>.</p></li>
+<li><p>Modules are organized in layers; each module should interact only with peers in its layer and modules in lower layers to abstract hardware and enable testing.</p></li>
+<li><p>Components are the internal building blocks of modules (e.g., tasks, small libraries).</p></li>
+<li><p>Note: Consider allowing device drivers (e.g., IMU) to own protocol usage (I²C/SPI/UART) to avoid overly generalized peripheral layers.</p></li>
+</ul>
+</section>
+<section id="interfaces-and-interactions">
+<h3>Interfaces and Interactions<a class="headerlink" href="#interfaces-and-interactions" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Public interfaces are the functions exposed in each module’s <code class="docutils literal notranslate"><span class="pre">.h</span></code>. Inter-module interactions are the focus; internal static helpers are excluded.</p></li>
+<li><p>Logger and CAN provide public interfaces intended to be callable by multiple modules.</p></li>
+</ul>
+</section>
+<section id="data-flow">
+<h3>Data Flow<a class="headerlink" href="#data-flow" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Visualize where inputs enter, how they are processed, and how outputs are produced. (Add diagram/link.)</p></li>
+</ul>
+</section>
+<section id="tasks-and-timing">
+<h3>Tasks and Timing<a class="headerlink" href="#tasks-and-timing" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Define a timing diagram to satisfy controller/estimator loop deadlines and clarify concurrency and data handoff.</p></li>
+</ul>
+</section>
+<section id="dteg-design-test-evaluation-guide">
+<h3>DTEG (Design, Test &amp; Evaluation Guide)<a class="headerlink" href="#dteg-design-test-evaluation-guide" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>The system must only actuate when permitted. The Flight Phase module determines safe actuation windows with redundancy; Controller and Motor Control must respect those windows.</p></li>
+</ul>
+</section>
+<section id="design-parameters">
+<h3>Design Parameters<a class="headerlink" href="#design-parameters" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>Centralize runtime constants (e.g., burn time, expected board current draw) in a single authoritative source (link to parameters sheet TBD).</p></li>
+</ul>
+</section>
+</section>
+<section id="data-collection">
+<h2>Data Collection<a class="headerlink" href="#data-collection" title="Link to this heading"></a></h2>
+<iframe src="https://docs.google.com/spreadsheets/d/1isjiDjAHeaFbIcemxMDZfsfbDFZSkMUr7OAtPzHfreU/edit?gid=0#gid=0" height="800px" width="100%"/></section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../../firmware-library/rocketlib/howto-configure-stm32-can.html" class="btn btn-neutral float-left" title="How-To: Configure STM32 CAN for rocketlib" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="development.html" class="btn btn-neutral float-right" title="Canards Firmware Development" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

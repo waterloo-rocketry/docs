@@ -1,0 +1,472 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard module &mdash; Waterloo Rocketry Documentation  documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=ea3174ff" />
+
+  
+      <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../../_static/documentation_options.js?v=7f41d439"></script>
+      <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Parsers module" href="parses.html" />
+    <link rel="prev" title="Dashboard" href="../dashboard.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../../index.html" class="icon icon-home">
+            Waterloo Rocketry Documentation
+              <img src="../../../_static/logo.png" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Standards &amp; Tutorials</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../standards-tutorials/git-tutorial/index.html">Git Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../standards-tutorials/electrical/index.html">Electrical Standards &amp; Tutorials</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../standards-tutorials/firmware/index.html">Firmware Standards &amp; Tutorials</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Avionics</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/integration/index.html">Avionics Integration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/rocketcan/index.html">RocketCAN</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/camera-logger-board/index.html">Camera &amp; Logger Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/gps-board/index.html">GPS Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/live-telemetry/index.html">Live Telemetry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/remote-arming/index.html">Remote Arming</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/injector-sensor-hub/index.html">Injector Sensor Hub</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/rocket-power-board/index.html">Rocket Power Board</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/srad-altimeter/index.html">SRAD Altimeter</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../avionics/usb-debug/index.html">USB Debug</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Electrical GSE and Mission Control</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../electrical-gse/rlcs-v3/index.html">Remote Launch Control System (RLCS) V3</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../electrical-gse/rlcs-v4/index.html">Remote Launch Control System (RLCS) V4</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../electrical-gse/daq/index.html">Data Acquisition System (DAQ)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../electrical-gse/auto-antenna-tower/index.html">Automated Antenna Tower</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Firmware Libraries</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../firmware-library/rocketlib/index.html">rocketlib</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Controls</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../controls/canards-firmware/index.html">Canards Firmware</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../controls/canards-electrical/index.html">Canards Electrical</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../controls/canards-mechanical/index.html">Canards Mechanical</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Software</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../minerva/index.html">Minerva Documentation</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Omnibus</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../development.html">Omnibus Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../overview.html">Omnibus - Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sources.html">Sources</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="../sinks.html">Sinks</a><ul class="current">
+<li class="toctree-l3 current"><a class="reference internal" href="../dashboard.html">Dashboard</a><ul class="current">
+<li class="toctree-l4"><a class="reference internal" href="../dashboard.html#key-features">Key Features</a></li>
+<li class="toctree-l4 current"><a class="reference internal" href="../dashboard.html#developer-documentation">Developer Documentation</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../globallog.html">GlobalLog</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../gpsd.html">GPSD</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../interamap.html">Interamap</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../printer.html">Printer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../txtconsole.html">TxtConsole</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../parsley/index.html">Parsley</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Recovery</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../recovery/brb/index.html">BigRedBee GPS Tracker</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../recovery/st-pats/index.html">ST PATS</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Infrastructure</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../infrastructure/equipments.html">Equipments</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Templates</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../templates/template-board/index.html">TEMPLATE board</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../../index.html">Waterloo Rocketry Documentation</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html">Omnibus</a></li>
+          <li class="breadcrumb-item"><a href="../sinks.html">Sinks</a></li>
+          <li class="breadcrumb-item"><a href="../dashboard.html">Dashboard</a></li>
+      <li class="breadcrumb-item active">Dashboard module</li>
+      <li class="wy-breadcrumbs-aside">
+              <a href="https://github.com/waterloo-rocketry/docs/blob/main/software/omnibus/dashboardInfo/dashboard.rst" class="fa fa-github"> Edit on GitHub</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="dashboard-module">
+<h1>Dashboard module<a class="headerlink" href="#dashboard-module" title="Link to this heading"></a></h1>
+<p>This module defines the <code class="docutils literal notranslate"><span class="pre">Dashboard</span></code> class, which provides the main GUI window
+and integrates with the data bus for a real-time dashboard.
+It also includes <code class="docutils literal notranslate"><span class="pre">QGraphicsViewWrapper</span></code> for enhanced view interactions
+and the <code class="docutils literal notranslate"><span class="pre">dashboard_driver</span></code> function to launch the application.</p>
+<section id="classes">
+<span id="module-dashboard"></span><h2>Classes<a class="headerlink" href="#classes" title="Link to this heading"></a></h2>
+<section id="qgraphicsviewwrapper">
+<h3>QGraphicsViewWrapper<a class="headerlink" href="#qgraphicsviewwrapper" title="Link to this heading"></a></h3>
+<p>Wrapper around <code class="docutils literal notranslate"><span class="pre">QGraphicsView</span></code> to intercept wheel events for custom zooming
+and horizontal/vertical scrolling.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="dashboard.QGraphicsViewWrapper">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">dashboard.</span></span><span class="sig-name descname"><span class="pre">QGraphicsViewWrapper</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dashboard</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dashboard.QGraphicsViewWrapper" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>scene</strong> – Instance of <code class="docutils literal notranslate"><span class="pre">QGraphicsScene</span></code> to display.</p></li>
+<li><p><strong>dashboard</strong> – The parent <code class="docutils literal notranslate"><span class="pre">Dashboard</span></code> instance.</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Methods</strong></p>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">scene</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dashboard</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Initialize the view wrapper with default zoom level,
+scroll sensitivity, and a reference to the dashboard.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">wheelEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Handle wheel events:</p>
+<ul class="simple">
+<li><p>Zoom in/out if Ctrl/Cmd is held.</p></li>
+<li><p>Scroll horizontally if Shift is held.</p></li>
+<li><p>Scroll vertically otherwise.</p></li>
+</ul>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="dashboard">
+<h3>Dashboard<a class="headerlink" href="#dashboard" title="Link to this heading"></a></h3>
+<p>Main widget for the dashboard application, managing items,
+menus, interactions, and timed updates.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="dashboard.Dashboard">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">dashboard.</span></span><span class="sig-name descname"><span class="pre">Dashboard</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">callback</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dashboard.Dashboard" title="Link to this definition"></a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>callback</strong> – Function invoked for outgoing message callbacks (e.g., sending CAN messages).</p>
+</dd>
+</dl>
+<p><strong>Class Attributes</strong></p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="dashboard.Dashboard.build_info">
+<span class="sig-name descname"><span class="pre">build_info</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">BuildInfoManager</span></span><a class="headerlink" href="#dashboard.Dashboard.build_info" title="Link to this definition"></a></dt>
+<dd><p>Holds application name and build number metadata.</p>
+</dd></dl>
+
+<p><strong>Methods</strong></p>
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">callback</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Set up the application window, subscribe to the data bus on <code class="docutils literal notranslate"><span class="pre">&quot;ALL&quot;</span></code>,
+and initialize menus, scene, view, and registry triggers.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">contextMenuEvent</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Display a context menu at the cursor for item actions
+(duplicate, remove, lock, z-order operations).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">select_instance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">instance</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Change the current Parsley data source instance and reload items.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">check_for_changes</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Detect external configuration changes via <code class="docutils literal notranslate"><span class="pre">EventTracker</span></code> and prompt to reload.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">change_detector</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Periodically poll for backend data updates and mark for refresh.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">every_second</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">payload</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Handler for the special <code class="docutils literal notranslate"><span class="pre">&quot;ALL&quot;</span></code> stream; used for timed callbacks.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">send_can_message</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Send a CAN bus message using the configured <code class="docutils literal notranslate"><span class="pre">omnibus_sender</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">open_property_panel</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Show the property panel for the currently selected dashboard item.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">on_selection_changed</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>React to selection changes in the scene and update the property panel.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">close_property_tree</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Close and remove the property panel widget.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">on_duplicate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Duplicate the currently selected dashboard items.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">on_item_resize</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Update item parameters in response to user-initiated resizing.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Remove the currently selected dashboard item.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">remove_all</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Prompt for confirmation and remove all dashboard items.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">remove_selected</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Remove all currently selected dashboard items.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Load a dashboard layout from a JSON configuration file.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Save the current layout to the last opened file.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">save_as</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Prompt for a file path and save the layout under a new name.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">open</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Open a file dialog and load a dashboard configuration file.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">show_save_popup</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Display a dialog prompting the user to save unsaved changes.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">show_save_as_prompt</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Prompt the user for a new save location via dialog.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">lock_selected</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Mark all selected widgets as locked against movement and resizing.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">lock_widget</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">widget</span></span></em><span class="sig-paren">)</span></dt>
+<dd><p>Lock a specific widget, disabling its movement/resizing.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">unlock</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Unlock the specified widget(s), restoring movement and resizing.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">toggle_lock</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Toggle the lock/unlock state of all dashboard items.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">toggle_mouse</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Toggle mouse-powered item resizing mode.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">reset_zoom</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Reset the view’s zoom level to its default scale.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">get_data</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Retrieve data or parameters from the selected dashboard item.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">help</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Show the application’s help or about dialog.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">update</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Timer-driven refresh method; called at ~60 FPS to refresh the dashboard.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">send_forward</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Move selected item(s) one layer forward in the z-order.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">send_backward</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Move selected item(s) one layer backward in the z-order.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">send_to_front</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Bring selected item(s) to the front of the view stack.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py">
+<span class="sig-name descname"><span class="pre">send_to_back</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span></dt>
+<dd><p>Send selected item(s) to the back of the view stack.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading"></a></h2>
+<section id="dashboard-driver">
+<h3>dashboard_driver<a class="headerlink" href="#dashboard-driver" title="Link to this heading"></a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="dashboard.dashboard_driver">
+<span class="sig-prename descclassname"><span class="pre">dashboard.</span></span><span class="sig-name descname"><span class="pre">dashboard_driver</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">callback</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#dashboard.dashboard_driver" title="Link to this definition"></a></dt>
+<dd><p>Launch the Qt application and start the main event loop
+with a <code class="docutils literal notranslate"><span class="pre">Dashboard</span></code> instance and a periodic update timer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>callback</strong> – Function for message callbacks from the UI.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../dashboard.html" class="btn btn-neutral float-left" title="Dashboard" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="parses.html" class="btn btn-neutral float-right" title="Parsers module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p></p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
